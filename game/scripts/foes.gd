@@ -766,6 +766,15 @@ class Thurible extends Enemy:
 	var ang := randf() * TAU
 	var sm: GPUParticles3D
 	var baseh := 2.5
+	var rf := 99.0
+	var rt := 0.0
+	func _roof(d: float) -> float:
+		rt -= d
+		if rt < 0:
+			rt = .3
+			var r := G.ray(center(), center() + Vector3.UP * 9, 1)
+			rf = r.position.y if r else center().y + 9
+		return rf
 	func _ready2() -> void:
 		li = OmniLight3D.new()
 		li.light_color = Color(1, .55, .22)
@@ -823,7 +832,7 @@ class Thurible extends Enemy:
 			n = 1
 		ang += d * .5
 		var g := c / n + Vector3(cos(ang), 0, sin(ang)) * 2.2
-		g.y += baseh
+		g.y = minf(g.y + baseh, _roof(d) - 2.3)
 		velocity = velocity.lerp((g - global_position).limit_length(1) * 2.6, 1 - exp(-1.6 * d)) + knock
 		knock *= exp(-6 * d)
 		move_and_slide()

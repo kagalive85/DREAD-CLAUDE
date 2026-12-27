@@ -66,14 +66,21 @@ func _physics_process(d: float) -> void:
 	log_t += d
 	if log_t > 12:
 		log_t = 0
-		print("  bot %s step %d/%d at %s t=%.0f en=%d fps=%d" % [G.level.id, ri, G.level.route.size(), pl.global_position.round(), total, get_tree().get_nodes_in_group("enemy").size(), Engine.get_frames_per_second()])
+		print("  bot %s step %d/%d at %s t=%.0f en=%d fps=%d" % [G.level.id, ri, G.level.route.size(), pl.global_position.round(), total, get_tree().get_nodes_in_group("enemy").size(), Engine.get_frames_per_second()], " ", G.level.fights.keys(), " ", get_tree().get_nodes_in_group("enemy").slice(0, 2).map(func(e): return [e.kind, e.global_position.round(), e.state, int(e.hp)]))
 	if ri >= G.level.route.size():
 		return
 	var r = G.level.route[ri]
 	if r is Callable:
 		if r.call():
 			_nxt()
-		return
+			return
+		var nb = null
+		for e in get_tree().get_nodes_in_group("enemy"):
+			if not e.dormant and not e.dead and (nb == null or e.global_position.distance_to(pl.global_position) < nb.global_position.distance_to(pl.global_position)):
+				nb = e
+		if G.level.fights.is_empty() or nb == null:
+			return
+		r = [nb.global_position, "hunt"]
 	var p: Vector3 = r if r is Vector3 else r[0]
 	var mode: String = "" if r is Vector3 else r[1]
 	var flat := Vector2(p.x - pl.global_position.x, p.z - pl.global_position.z).length()
@@ -136,7 +143,7 @@ func _physics_process(d: float) -> void:
 		fails += 1
 		stuck = 0
 		pl.place(p + Vector3.UP * .2, 0)
-		if mode == "":
+		if mode in ["", "hunt"] and not G.level.route[ri] is Callable:
 			_nxt()
 func _nxt() -> void:
 	ri += 1

@@ -651,7 +651,7 @@ func window(p: Vector3, ry: float, w: float, h: float, o := {}) -> void:
 	if o.get("light", 0.0) > 0:
 		var c: Vector3 = p + Vector3.UP * h * .55
 		var lc: Color = o.get("lc", (col[0] as Color).lerp(col[2], .35).lightened(.25))
-		spot(c + b * Vector3(0, h * .25, -1.2), c + b * Vector3(0, -h * .8, h * 1.0), lc, o.light, o.get("range", h * 2.6), o.get("ang", rad_to_deg(atan(w * .5 / 1.0)) * .5), {fog = o.get("fog", 5.0), shadow = o.get("shadow", false), far = o.get("far", 50.0)})
+		spot(c + b * Vector3(0, h * .25, -1.2), c + b * Vector3(0, -h * .8, h * 1.0), lc, o.light, o.get("range", h * 2.6), o.get("ang", rad_to_deg(atan(w * .5 / 1.0)) * .5), {fog = o.get("fog", 5.0), shadow = o.get("shadow", false), far = o.get("far", 50.0), spec = minf(.1, 3.0 / o.light)})
 func chain(p: Vector3, l: float) -> void:
 	var n := int(l / .125)
 	for i in n:
@@ -752,6 +752,75 @@ func ckpt(sid: String, p: Vector3, yaw: float) -> void:
 	G.run.hp = maxf(G.run.hp, G.max_hp() * .5)
 	G.save_run()
 	UI.note("REMEMBERED", "")
+var skyn: MeshInstance3D
+func sky(sun: Vector3, mode := 0.0, power := 1.0) -> ShaderMaterial:
+	skyn = MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = 380
+	sm.height = 760
+	sm.radial_segments = 32
+	sm.rings = 16
+	skyn.mesh = sm
+	var mt := ShaderMaterial.new()
+	mt.shader = M.sh("sky")
+	mt.set_shader_parameter("sun", sun)
+	mt.set_shader_parameter("mode", mode)
+	mt.set_shader_parameter("power", power)
+	mt.render_priority = -100
+	skyn.material_override = mt
+	skyn.cast_shadow = 0
+	skyn.extra_cull_margin = 16000
+	skyn.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	add_child(skyn)
+	return mt
+## answered prayers, coming down: slow burning sheets of paper
+func letters(p: Vector3, s: Vector3, n := 60) -> void:
+	var g := GPUParticles3D.new()
+	g.amount = n
+	g.lifetime = 16
+	g.preprocess = 16
+	var m := ParticleProcessMaterial.new()
+	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	m.emission_box_extents = Vector3(s.x * .5, s.y * .45, s.z * .5)
+	m.gravity = Vector3(0, -.05, 0)
+	m.initial_velocity_min = .05
+	m.initial_velocity_max = .3
+	m.direction = Vector3(0, -1, 0)
+	m.spread = 60
+	m.turbulence_enabled = true
+	m.turbulence_noise_strength = .8
+	m.turbulence_noise_scale = 4
+	m.particle_flag_rotate_y = true
+	m.angle_min = -180
+	m.angle_max = 180
+	m.angular_velocity_min = -60
+	m.angular_velocity_max = 60
+	m.scale_min = .6
+	m.scale_max = 1.3
+	var gr := Gradient.new()
+	gr.offsets = PackedFloat32Array([0, .1, .6, .85, 1])
+	gr.colors = PackedColorArray([Color(1, .8, .6, 0), Color(.9, .75, .6, 1), Color(1.0, .6, .3, 1), Color(1.0, .25, .05, 1), Color(.1, .02, 0, 0)])
+	var gt := GradientTexture1D.new()
+	gt.gradient = gr
+	m.color_ramp = gt
+	g.process_material = m
+	var q := QuadMesh.new()
+	q.size = Vector2(.13, .18)
+	var mt := StandardMaterial3D.new()
+	mt.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+	mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	mt.albedo_texture = M.tex("res://assets/tex/paper.jpg")
+	mt.vertex_color_use_as_albedo = true
+	mt.emission_enabled = true
+	mt.emission = Color(1, .35, .08)
+	mt.emission_texture = M.tex("res://assets/tex/paper.jpg")
+	mt.emission_energy_multiplier = .55
+	mt.cull_mode = BaseMaterial3D.CULL_DISABLED
+	q.material = mt
+	g.draw_pass_1 = q
+	g.position = p
+	g.visibility_aabb = AABB(-s * .5 - Vector3.ONE, s + Vector3.ONE * 2)
+	add_child(g)
 func rain(p: Vector3, s: Vector3, n := 900, c := Color(.6, .7, .8, .22)) -> void:
 	var g := GPUParticles3D.new()
 	g.amount = n
@@ -1405,6 +1474,8 @@ func knock3(p: Vector3, vol := 4.0) -> void:
 			await get_tree().create_timer(.85).timeout
 
 func _process(d: float) -> void:
+	if skyn and G.player:
+		skyn.global_position = get_viewport().get_camera_3d().global_position if get_viewport().get_camera_3d() else G.player.global_position
 	t += d
 	if not G.player or done:
 		return
