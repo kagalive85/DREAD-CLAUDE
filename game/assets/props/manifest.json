@@ -1,0 +1,2551 @@
+{
+"Chandelier_03": {
+"mats": {
+"Chandelier_03": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"Chandelier_03_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.39,
+-0.397,
+-1.041,
+0.392,
+0.389,
+0.0
+],
+"tris": 14000,
+"nodes": [
+"Chandelier_03"
+]
+},
+"GothicBed_01": {
+"mats": {
+"GothicBed_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.711,
+-0.987,
+-0.0,
+0.782,
+1.053,
+1.535
+],
+"tris": 14000,
+"nodes": [
+"GothicBed_01"
+]
+},
+"GothicCabinet_01": {
+"mats": {
+"GothicCabinet_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.86,
+-0.671,
+-0.0,
+0.86,
+0.457,
+2.361
+],
+"tris": 12170,
+"nodes": [
+"GothicCabinet_01_cabinet",
+"GothicCabinet_01_door1",
+"GothicCabinet_01_door2",
+"GothicCabinet_01_door3",
+"GothicCabinet_01_door4"
+]
+},
+"GothicCommode_01": {
+"mats": {
+"GothicCommode_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.602,
+-0.292,
+-0.0,
+0.6,
+0.289,
+1.212
+],
+"tris": 3897,
+"nodes": [
+"GothicCommode_01",
+"GothicCommode_01_door01",
+"GothicCommode_01_door02",
+"GothicCommode_01_door03"
+]
+},
+"Lantern_01": {
+"mats": {
+"Lantern_01_brass": {
+"alpha": "OPAQUE",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"Lantern_01_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.061,
+-0.049,
+0.0,
+0.061,
+0.049,
+0.294
+],
+"tris": 14000,
+"nodes": [
+"Lantern_01",
+"Lantern_01_glass"
+]
+},
+"Rockingchair_01": {
+"mats": {
+"Rockingchair_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.354,
+-0.479,
+0.102,
+0.354,
+0.354,
+1.097
+],
+"tris": 11866,
+"nodes": [
+"Rockingchair_01"
+]
+},
+"Sofa_01": {
+"mats": {
+"Sofa_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.778,
+-0.297,
+-0.001,
+0.793,
+0.361,
+0.796
+],
+"tris": 4101,
+"nodes": [
+"Sofa_01"
+]
+},
+"Television_01": {
+"mats": {
+"Television_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.3,
+-0.212,
+-0.0,
+0.3,
+0.258,
+0.457
+],
+"tris": 1918,
+"nodes": [
+"Television_01"
+]
+},
+"WoodenChair_01": {
+"mats": {
+"WoodenChair_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.344,
+-0.291,
+-0.001,
+0.344,
+0.367,
+2.272
+],
+"tris": 14000,
+"nodes": [
+"WoodenChair_01"
+]
+},
+"ammo_box": {
+"mats": {
+"ammo_box": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.043,
+-0.129,
+0.0,
+0.043,
+0.129,
+0.177
+],
+"tris": 4382,
+"nodes": [
+"ammo_box",
+"ammo_box_handle",
+"ammo_box_handle_ring_a",
+"ammo_box_handle_ring_b",
+"ammo_box_latch"
+]
+},
+"antique_estoc": {
+"mats": {
+"antique_estoc": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.186,
+-0.074,
+-0.199,
+0.186,
+0.075,
+1.293
+],
+"tris": 8246,
+"nodes": [
+"antique_estoc"
+]
+},
+"bench_vice_01": {
+"mats": {
+"bench_vice_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.951,
+-1.0,
+-1.0,
+0.951,
+1.0,
+1.0
+],
+"tris": 2943,
+"nodes": [
+"bench_vice_bar",
+"bench_vice_clamp",
+"bench_vice_dial",
+"bench_vice_frame",
+"Icosphere"
+]
+},
+"bolt_action_rifle_7_62": {
+"mats": {
+"bolt_action_rifle_7_62_accesories": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"bolt_action_rifle_7_62_accesories_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"bolt_action_rifle_7_62": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.635,
+-0.04,
+-0.109,
+0.596,
+0.026,
+0.096
+],
+"tris": 19985,
+"nodes": [
+"bolt_action_rifle_7_62",
+"bolt_action_rifle_7_62_bolt_a",
+"bolt_action_rifle_7_62_bolt_b",
+"bolt_action_rifle_7_62_bullet_54mm",
+"bolt_action_rifle_7_62_scope",
+"bolt_action_rifle_7_62_trigger",
+"bolt_action_rifle_7_62_wrap"
+]
+},
+"book_encyclopedia_set_01": {
+"mats": {
+"book_encyclopedia_set_01_cover": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"book_encyclopedia_set_01_paper": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.019,
+-0.101,
+-0.0,
+0.532,
+0.062,
+0.237
+],
+"tris": 14000,
+"nodes": [
+"book_encyclopedia_set_01_book01",
+"book_encyclopedia_set_01_book02",
+"book_encyclopedia_set_01_book03",
+"book_encyclopedia_set_01_book04",
+"book_encyclopedia_set_01_book05",
+"book_encyclopedia_set_01_book06",
+"book_encyclopedia_set_01_book07",
+"book_encyclopedia_set_01_book08",
+"book_encyclopedia_set_01_book09",
+"book_encyclopedia_set_01_book10",
+"book_encyclopedia_set_01_book11",
+"book_encyclopedia_set_01_book12",
+"book_encyclopedia_set_01_book13",
+"book_encyclopedia_set_01_book14",
+"book_encyclopedia_set_01_book15",
+"book_encyclopedia_set_01_book16",
+"book_encyclopedia_set_01_book17",
+"book_encyclopedia_set_01_book18",
+"book_encyclopedia_set_01_book19",
+"book_encyclopedia_set_01_book20"
+]
+},
+"boulder_01": {
+"mats": {
+"boulder_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.751,
+-0.889,
+-0.078,
+0.524,
+0.948,
+0.932
+],
+"tris": 14000,
+"nodes": [
+"boulder_01"
+]
+},
+"brass_candleholders": {
+"mats": {
+"brass_candleholders_03": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"brass_candleholders_flame": {
+"alpha": "BLEND",
+"glass": false,
+"tex": [
+"col"
+]
+},
+"brass_candleholders_02": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"brass_candleholders_candles": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"brass_candleholders_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.449,
+-0.182,
+-0.0,
+0.604,
+0.182,
+0.835
+],
+"tris": 14000,
+"nodes": [
+"brass_candleholder_01",
+"brass_candleholder_02",
+"brass_candleholder_03"
+]
+},
+"brass_goblets": {
+"mats": {
+"brass_goblets_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"brass_goblets_02": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"brass_goblets_03": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.22,
+-0.195,
+0.005,
+0.233,
+0.103,
+0.278
+],
+"tris": 9600,
+"nodes": [
+"brass_goblet_01",
+"brass_goblet_02",
+"brass_goblet_03"
+]
+},
+"bull_head": {
+"mats": {
+"bull_head": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.148,
+-0.111,
+-0.0,
+0.158,
+0.17,
+0.433
+],
+"tris": 14000,
+"nodes": [
+"bull_head"
+]
+},
+"caged_hanging_light": {
+"mats": {
+"caged_hanging_light": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.58,
+-0.157,
+-0.75,
+0.582,
+0.157,
+0.0
+],
+"tris": 14000,
+"nodes": [
+"caged_hanging_light"
+]
+},
+"cannon_01": {
+"mats": {
+"cannon_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-1.044,
+-1.618,
+-1.061,
+1.028,
+0.938,
+1.061
+],
+"tris": 14000,
+"nodes": [
+"cannon_01_ball_01",
+"cannon_01_ball_02",
+"cannon_01_ball_03",
+"cannon_01_barrel",
+"cannon_01_frame",
+"cannon_01_pusherblock",
+"cannon_01_wheel_01",
+"cannon_01_wheel_02",
+"cannon_01_wheel_03",
+"cannon_01_wheel_04",
+"Icosphere"
+]
+},
+"carved_wooden_elephant": {
+"mats": {
+"carved_wooden_elephant": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.062,
+-0.033,
+-0.001,
+0.048,
+0.025,
+0.096
+],
+"tris": 2752,
+"nodes": [
+"carved_wooden_elephant"
+]
+},
+"cassette_player": {
+"mats": {
+"cassette_player_body": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"cassette_player_flap": {
+"alpha": "BLEND",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"cassette_player_tape": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.065,
+-0.049,
+-0.111,
+0.064,
+0.0,
+0.126
+],
+"tris": 4830,
+"nodes": [
+"cassette_player_body",
+"cassette_player_tape"
+]
+},
+"chemistry_set": {
+"mats": {
+"chemistry_set_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"chemistry_set": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.525,
+-0.125,
+-0.009,
+0.554,
+0.229,
+0.42
+],
+"tris": 14000,
+"nodes": [
+"chemistry_set_beaker_large",
+"chemistry_set_beaker_med",
+"chemistry_set_beaker_small",
+"chemistry_set_bottle_clear_a",
+"chemistry_set_bottle_clear_b",
+"chemistry_set_bottle_clear_b_cork",
+"chemistry_set_bottle_clear_c",
+"chemistry_set_bottle_clear_c_lid",
+"chemistry_set_bottle_clear_d",
+"chemistry_set_bottle_clear_d_cork",
+"chemistry_set_bottle_clear_e",
+"chemistry_set_bottle_clear_e_dropper",
+"chemistry_set_bottle_clear_lid",
+"chemistry_set_bottle_content_a",
+"chemistry_set_bottle_content_b",
+"chemistry_set_bottle_content_c",
+"chemistry_set_bottle_content_d",
+"chemistry_set_bottle_content_e",
+"chemistry_set_bottle_content_f",
+"chemistry_set_bottle_dark_a",
+"chemistry_set_bottle_dark_a_lid",
+"chemistry_set_bottle_dark_b",
+"chemistry_set_bottle_dark_b_cork",
+"chemistry_set_bottle_dark_c",
+"chemistry_set_bottle_dark_c_lid",
+"chemistry_set_bottle_dark_d",
+"chemistry_set_bottle_dark_d_cork",
+"chemistry_set_bottle_dark_e",
+"chemistry_set_bottle_dark_e_dropper",
+"chemistry_set_bottle_label_a",
+"chemistry_set_bottle_label_b",
+"chemistry_set_bottle_label_c",
+"chemistry_set_bottle_label_d",
+"chemistry_set_bottle_label_e",
+"chemistry_set_bottle_label_f",
+"chemistry_set_bottle_label_g",
+"chemistry_set_bunsen_burner",
+"chemistry_set_clamp",
+"chemistry_set_clamp_stand",
+"chemistry_set_clamp_tool",
+"chemistry_set_test_tube_a",
+"chemistry_set_test_tube_b",
+"chemistry_set_test_tube_content_a",
+"chemistry_set_test_tube_content_b",
+"chemistry_set_test_tube_content_c",
+"chemistry_set_test_tube_content_d",
+"chemistry_set_test_tube_content_e",
+"chemistry_set_test_tube_content_f",
+"chemistry_set_test_tube_stand_a",
+"chemistry_set_test_tube_stand_b"
+]
+},
+"coast_rocks_01": {
+"mats": {
+"coast_rocks_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-32.165,
+-15.632,
+-1.978,
+27.349,
+26.897,
+1.289
+],
+"tris": 14000,
+"nodes": [
+"coast_rocks_01"
+]
+},
+"dead_tree_trunk": {
+"mats": {
+"dead_tree_trunk": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-1.539,
+-0.106,
+-0.028,
+1.512,
+0.171,
+0.263
+],
+"tris": 26000,
+"nodes": [
+"dead_tree_trunk"
+]
+},
+"dining_table": {
+"mats": {
+"dining_table": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-1.133,
+-0.712,
+-0.004,
+1.123,
+0.678,
+0.873
+],
+"tris": 1048,
+"nodes": [
+"dining_table",
+"dining_table_cloth"
+]
+},
+"drill_press_01": {
+"mats": {
+"drill_press_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.207,
+-0.246,
+-0.0,
+0.16,
+0.353,
+0.902
+],
+"tris": 14000,
+"nodes": [
+"drill_press_01",
+"drill_press_01_belt",
+"drill_press_01_bit",
+"drill_press_01_button_a",
+"drill_press_01_button_b",
+"drill_press_01_catch",
+"drill_press_01_gear_a",
+"drill_press_01_gear_b",
+"drill_press_01_handle",
+"drill_press_01_lid",
+"drill_press_01_limiter",
+"drill_press_01_plate",
+"drill_press_01_plug"
+]
+},
+"electric_stove": {
+"mats": {
+"electric_stove": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"electric_stove_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.251,
+-0.348,
+0.0,
+0.251,
+0.3,
+0.859
+],
+"tris": 13914,
+"nodes": [
+"dial_1",
+"dial_2",
+"dial_3",
+"dial_4",
+"dial_5",
+"dial_6",
+"door_top",
+"grid",
+"handle_bottom_attachment",
+"hinge_bottom_attachment_left",
+"hinge_bottom_attachment_right",
+"hinge_bottom_rotator_left",
+"hinge_bottom_rotator_right",
+"hinge_top_attachment_left",
+"hinge_top_attachment_right",
+"hinge_top_rotator_left",
+"hinge_top_rotator_right",
+"sheet",
+"stovetop"
+]
+},
+"fancy_picture_frame_01": {
+"mats": {
+"fancy_picture_frame_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"fancy_picture_frame_01_canvas": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.302,
+-0.022,
+-0.232,
+0.302,
+-0.002,
+0.232
+],
+"tris": 938,
+"nodes": [
+"fancy_picture_frame_01",
+"fancy_picture_frame_01_canvas"
+]
+},
+"gothic_coffee_table": {
+"mats": {
+"gothic_coffee_table": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.721,
+-0.722,
+0.001,
+0.721,
+0.721,
+0.559
+],
+"tris": 14000,
+"nodes": [
+"gothic_coffee_table"
+]
+},
+"gothic_statue": {
+"mats": {
+"gothic_statue": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.783,
+-0.374,
+-0.016,
+0.694,
+1.189,
+1.724
+],
+"tris": 26000,
+"nodes": [
+"gothic_statue"
+]
+},
+"kite_shield": {
+"mats": {
+"kite_shield_body": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"kite_shield_clamps_and_trim": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.272,
+-0.082,
+-0.747,
+0.272,
+0.052,
+0.648
+],
+"tris": 10306,
+"nodes": [
+"kite_shield_body",
+"kite_shield_clamps_and_bolts",
+"kite_shield_metal_trim"
+]
+},
+"lantern_chandelier_01": {
+"mats": {
+"lantern_chandelier_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"lantern_chandelier_01_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"lantern_chandelier_01_lamp": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": []
+}
+},
+"bb": [
+-0.285,
+-0.287,
+-0.865,
+0.294,
+0.287,
+0.012
+],
+"tris": 5971,
+"nodes": [
+"lantern_chandelier_01"
+]
+},
+"large_castle_door": {
+"mats": {
+"large_castle_door": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-1.05,
+-0.227,
+-0.03,
+0.962,
+0.111,
+2.935
+],
+"tris": 12640,
+"nodes": [
+"large_castle_door_frame",
+"large_castle_door_left",
+"large_castle_door_right"
+]
+},
+"large_iron_gate": {
+"mats": {
+"large_iron_gate": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-1.475,
+-0.062,
+-0.008,
+1.475,
+0.036,
+2.921
+],
+"tris": 26000,
+"nodes": [
+"large_iron_gate",
+"large_iron_gate_bolt",
+"large_iron_gate_left_door",
+"large_iron_gate_right_door"
+]
+},
+"lifebuoy": {
+"mats": {
+"lifebuoy": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.39,
+-0.084,
+-0.462,
+0.393,
+0.071,
+0.379
+],
+"tris": 10728,
+"nodes": [
+"lifebuoy"
+]
+},
+"lion_head": {
+"mats": {
+"lion_head": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.162,
+-0.103,
+0.0,
+0.159,
+0.103,
+0.437
+],
+"tris": 14000,
+"nodes": [
+"lion_head"
+]
+},
+"mantel_clock_01": {
+"mats": {
+"mantel_clock_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"mantel_clock_01_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.171,
+-0.063,
+0.0,
+0.171,
+0.063,
+0.161
+],
+"tris": 14000,
+"nodes": [
+"mantel_clock_01",
+"mantel_clock_01_glass"
+]
+},
+"marble_bust_01": {
+"mats": {
+"marble_bust_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.123,
+-0.155,
+0.0,
+0.149,
+0.145,
+0.515
+],
+"tris": 17456,
+"nodes": [
+"marble_bust_01"
+]
+},
+"medical_box": {
+"mats": {
+"medical_box": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.263,
+-0.178,
+0.0,
+0.263,
+0.172,
+0.098
+],
+"tris": 3718,
+"nodes": [
+"medical_box",
+"medical_box_handle",
+"medical_box_latch",
+"medical_box_latch_rings",
+"medical_box_lid"
+]
+},
+"metal_tool_chest": {
+"mats": {
+"metal_tool_chest": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.369,
+-0.21,
+0.001,
+0.316,
+0.197,
+0.653
+],
+"tris": 13360,
+"nodes": [
+"metal_tool_chest_chest",
+"metal_tool_chest_handle_left",
+"metal_tool_chest_handle_right",
+"metal_tool_chest_hinge_chest",
+"metal_tool_chest_hinge_lid",
+"metal_tool_chest_lid",
+"metal_tool_chest_lock"
+]
+},
+"modular_industrial_pipes_01": {
+"mats": {
+"modular_industrial_pipes_01_group01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"modular_industrial_pipes_01_group02": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.704,
+-0.179,
+-1.002,
+0.699,
+0.128,
+0.952
+],
+"tris": 12340,
+"nodes": [
+"modular_industrial_pipes_01_pipe01",
+"modular_industrial_pipes_01_pipe02",
+"modular_industrial_pipes_01_pipe03",
+"modular_industrial_pipes_01_pipe04",
+"modular_industrial_pipes_01_pipe05",
+"modular_industrial_pipes_01_pipe06",
+"modular_industrial_pipes_01_pipe07",
+"modular_industrial_pipes_01_pipe08"
+]
+},
+"moon_rock_01": {
+"mats": {
+"moon_rock_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.105,
+-0.062,
+-0.003,
+0.107,
+0.05,
+0.073
+],
+"tris": 14000,
+"nodes": [
+"moon_rock_01_LOD0",
+"moon_rock_01_LOD1",
+"moon_rock_01_LOD2",
+"moon_rock_01_LOD3"
+]
+},
+"namaqualand_boulder_02": {
+"mats": {
+"boulder_02": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-1.185,
+-0.626,
+-0.058,
+1.348,
+0.608,
+0.824
+],
+"tris": 14000,
+"nodes": [
+"boulder_02"
+]
+},
+"old_bed_frame": {
+"mats": {
+"old_bed_frame": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.448,
+-1.003,
+-0.001,
+0.457,
+0.999,
+1.201
+],
+"tris": 14000,
+"nodes": [
+"old_bed_frame"
+]
+},
+"old_gas_mask": {
+"mats": {
+"old_gas_mask": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.105,
+-0.186,
+-1.005,
+0.105,
+0.122,
+0.121
+],
+"tris": 14000,
+"nodes": [
+"old_gas_mask"
+]
+},
+"old_military_compressor": {
+"mats": {
+"old_military_compressor": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"old_military_compressor_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.721,
+3.382,
+-0.001,
+-0.123,
+5.055,
+1.178
+],
+"tris": 14000,
+"nodes": [
+"old_military_compressor"
+]
+},
+"ornate_medieval_dagger": {
+"mats": {
+"ornate_medieval_dagger": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.04,
+-0.012,
+-0.079,
+0.08,
+0.012,
+0.27
+],
+"tris": 6290,
+"nodes": [
+"ornate_medieval_dagger",
+"ornate_medieval_dagger_scabbard"
+]
+},
+"ornate_medieval_mace": {
+"mats": {
+"ornate_medieval_mace": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.047,
+-0.051,
+-0.104,
+0.047,
+0.051,
+0.526
+],
+"tris": 14000,
+"nodes": [
+"ornate_medieval_mace"
+]
+},
+"ornate_mirror_01": {
+"mats": {
+"ornate_mirror_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.243,
+-0.026,
+-0.411,
+0.243,
+-0.0,
+0.333
+],
+"tris": 14000,
+"nodes": [
+"ornate_mirror_01"
+]
+},
+"ornate_war_hammer": {
+"mats": {
+"ornate_war_hammer": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.067,
+-0.017,
+-0.15,
+0.077,
+0.017,
+0.561
+],
+"tris": 5192,
+"nodes": [
+"ornate_war_hammer"
+]
+},
+"painted_wooden_bench": {
+"mats": {
+"painted_wooden_bench": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.576,
+-0.243,
+-0.0,
+0.589,
+0.254,
+0.889
+],
+"tris": 630,
+"nodes": [
+"painted_wooden_bench"
+]
+},
+"painted_wooden_chair_01": {
+"mats": {
+"painted_wooden_chair_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.217,
+-0.239,
+-0.001,
+0.214,
+0.301,
+0.956
+],
+"tris": 724,
+"nodes": [
+"painted_wooden_chair_01"
+]
+},
+"rock_moss_set_01": {
+"mats": {
+"rock_moss_set_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-3.911,
+-3.128,
+-0.662,
+4.089,
+3.819,
+1.108
+],
+"tris": 14000,
+"nodes": [
+"rock_moss_set_01_rock01",
+"rock_moss_set_01_rock02",
+"rock_moss_set_01_rock03",
+"rock_moss_set_01_rock04",
+"rock_moss_set_01_rock05",
+"rock_moss_set_01_rock06"
+]
+},
+"root_cluster_01": {
+"mats": {
+"root_cluster_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-2.063,
+-1.69,
+-0.043,
+2.059,
+0.995,
+1.464
+],
+"tris": 14000,
+"nodes": [
+"root_cluster_01"
+]
+},
+"rubber_duck_toy": {
+"mats": {
+"rubber_duck_toy": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.107,
+-0.154,
+-0.0,
+0.107,
+0.146,
+0.285
+],
+"tris": 4288,
+"nodes": [
+"rubber_duck_toy"
+]
+},
+"rusted_hacksaw": {
+"mats": {
+"rusted_hacksaw": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.243,
+-0.016,
+-0.042,
+0.253,
+0.016,
+0.067
+],
+"tris": 6546,
+"nodes": [
+"rusted_hacksaw"
+]
+},
+"service_pistol": {
+"mats": {
+"service_pistol": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.128,
+-0.016,
+-0.052,
+0.174,
+0.016,
+0.229
+],
+"tris": 26000,
+"nodes": [
+"service_pistol_bullet",
+"service_pistol_hammer_a",
+"service_pistol_hammer_b",
+"service_pistol_magazine_empty",
+"service_pistol_magazine_loaded",
+"service_pistol_pistol_a",
+"service_pistol_pistol_b",
+"service_pistol_slide_a",
+"service_pistol_slide_b",
+"service_pistol_trigger_a",
+"service_pistol_trigger_b"
+]
+},
+"ship_pinnace": {
+"mats": {
+"ship_pinnace_aft": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"ship_pinnace_rigging": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"ship_pinnace_details": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"ship_pinnace_hull": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"ship_pinnace_deck": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"ship_pinnace_interior": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"ship_pinnace_sails": {
+"alpha": "MASK",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-4.752,
+-20.857,
+-2.412,
+4.776,
+18.884,
+30.143
+],
+"tris": 14000,
+"nodes": [
+"ship_pinnace_aft",
+"ship_pinnace_deck",
+"ship_pinnace_details",
+"ship_pinnace_hull",
+"ship_pinnace_interior",
+"ship_pinnace_rigging",
+"ship_pinnace_sails"
+]
+},
+"sledgehammer_01": {
+"mats": {
+"sledgehammer_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.104,
+-0.045,
+-0.747,
+0.104,
+0.045,
+0.259
+],
+"tris": 2596,
+"nodes": [
+"sledgehammer_01"
+]
+},
+"standing_picture_frame_01": {
+"mats": {
+"standing_picture_frame_01_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"standing_picture_frame_01_artwork": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"standing_picture_frame_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.062,
+-0.1,
+-0.0,
+0.039,
+0.1,
+0.249
+],
+"tris": 1634,
+"nodes": [
+"standing_picture_frame_01"
+]
+},
+"stick_grenade": {
+"mats": {
+"stick_grenade": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.043,
+-0.039,
+-0.16,
+0.039,
+0.043,
+0.219
+],
+"tris": 4612,
+"nodes": [
+"stick_grenade"
+]
+},
+"street_rat": {
+"mats": {
+"street_rat": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.016,
+-0.041,
+-0.0,
+0.016,
+0.107,
+0.034
+],
+"tris": 14000,
+"nodes": [
+"street_rat"
+]
+},
+"treasure_chest": {
+"mats": {
+"treasure_chest": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.48,
+-0.262,
+-0.001,
+0.48,
+0.26,
+0.617
+],
+"tris": 14000,
+"nodes": [
+"treasure_chest_bottom",
+"treasure_chest_handle_left",
+"treasure_chest_handle_right",
+"treasure_chest_lid",
+"treasure_chest_lock"
+]
+},
+"vintage_grandfather_clock_01": {
+"mats": {
+"vintage_grandfather_clock_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"vintage_grandfather_clock_01_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm"
+]
+}
+},
+"bb": [
+-0.313,
+-0.238,
+-0.0,
+0.313,
+0.188,
+2.191
+],
+"tris": 8582,
+"nodes": [
+"vintage_grandfather_clock_01_Body",
+"vintage_grandfather_clock_01_HourHand",
+"vintage_grandfather_clock_01_MinuteHand"
+]
+},
+"vintage_microscope": {
+"mats": {
+"vintage_microscope": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"vintage_microscope_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.055,
+-0.098,
+-0.0,
+0.052,
+0.084,
+0.4
+],
+"tris": 14000,
+"nodes": [
+"vintage_microscope_adjustment",
+"vintage_microscope_base",
+"vintage_microscope_condenser",
+"vintage_microscope_eye_piece",
+"vintage_microscope_mirror_arm",
+"vintage_microscope_mirror_base",
+"vintage_microscope_rack_mount_support",
+"vintage_microscope_revolver"
+]
+},
+"vintage_oil_lamp": {
+"mats": {
+"vintage_oil_lamp_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"vintage_oil_lamp": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"vintage_oil_lamp_flame": {
+"alpha": "BLEND",
+"glass": false,
+"tex": [
+"col"
+]
+}
+},
+"bb": [
+-0.11,
+-0.11,
+-0.0,
+0.11,
+0.11,
+0.802
+],
+"tris": 7208,
+"nodes": [
+"vintage_oil_lamp",
+"vintage_oil_lamp_flame",
+"vintage_oil_lamp_glass"
+]
+},
+"vintage_radio_transceiver": {
+"mats": {
+"vintage_radio_transceiver": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"vintage_radio_transceiver_accessories": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.357,
+-0.28,
+-0.002,
+0.261,
+0.139,
+0.433
+],
+"tris": 14000,
+"nodes": [
+"vintage_radio_transceiver",
+"vintage_radio_transceiver_antenna",
+"vintage_radio_transceiver_antenna_plug_a",
+"vintage_radio_transceiver_antenna_plug_b",
+"vintage_radio_transceiver_cable",
+"vintage_radio_transceiver_cables",
+"vintage_radio_transceiver_dial",
+"vintage_radio_transceiver_microphone",
+"vintage_radio_transceiver_microphone_plug",
+"vintage_radio_transceiver_morse_key_arm",
+"vintage_radio_transceiver_morse_key_base",
+"vintage_radio_transceiver_morse_key_plug",
+"vintage_radio_transceiver_speaker",
+"vintage_radio_transceiver_speaker_plug"
+]
+},
+"vintage_suitcase": {
+"mats": {
+"vintage_suitcase_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"vintage_suitcase_02": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.803,
+-0.11,
+-0.0,
+0.805,
+0.129,
+0.568
+],
+"tris": 14000,
+"nodes": [
+"vintage_suitcase_01_bottom",
+"vintage_suitcase_01_clasp",
+"vintage_suitcase_01_handle",
+"vintage_suitcase_01_top",
+"vintage_suitcase_02_bottom",
+"vintage_suitcase_02_clasp",
+"vintage_suitcase_02_handle",
+"vintage_suitcase_02_top"
+]
+},
+"vintage_telephone_wall_clock": {
+"mats": {
+"vintage_telephone_wall_clock_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"vintage_telephone_wall_clock": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.176,
+-0.193,
+-0.074,
+0.167,
+0.0,
+0.428
+],
+"tris": 14000,
+"nodes": [
+"vintage_telephone_wall_clock"
+]
+},
+"wheelchair_01": {
+"mats": {
+"lambert1": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.414,
+-0.605,
+0.005,
+0.41,
+0.486,
+1.109
+],
+"tris": 14000,
+"nodes": [
+"wheelchair_01"
+]
+},
+"wine_barrel_01": {
+"mats": {
+"wine_barrel_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.371,
+-0.385,
+0.001,
+0.371,
+0.371,
+0.872
+],
+"tris": 10820,
+"nodes": [
+"wine_barrel_01",
+"wine_barrel_01_base",
+"wine_barrel_01_bung",
+"wine_barrel_01_Lid"
+]
+},
+"wooden_barrels_01": {
+"mats": {
+"wooden_barrels_01_barrel01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"wooden_barrels_01_barrel02": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"wooden_barrels_01_pieces": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-2.335,
+-1.412,
+-0.04,
+2.108,
+1.933,
+0.916
+],
+"tris": 14000,
+"nodes": [
+"wooden_barrels_01_barrel01",
+"wooden_barrels_01_barrel02",
+"wooden_barrels_01_piece01",
+"wooden_barrels_01_piece02",
+"wooden_barrels_01_piece03",
+"wooden_barrels_01_piece04",
+"wooden_barrels_01_piece05",
+"wooden_barrels_01_piece06",
+"wooden_barrels_01_piece07",
+"wooden_barrels_01_piece08",
+"wooden_barrels_01_piece09",
+"wooden_barrels_01_piece10",
+"wooden_barrels_01_piece11",
+"wooden_barrels_01_piece12",
+"wooden_barrels_01_piece13",
+"wooden_barrels_01_piece14",
+"wooden_barrels_01_piece15",
+"wooden_barrels_01_piece16",
+"wooden_barrels_01_piece17"
+]
+},
+"wooden_bookshelf_worn": {
+"mats": {
+"wooden_bookshelf_worn": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.687,
+-0.291,
+-0.0,
+0.687,
+0.291,
+2.063
+],
+"tris": 10106,
+"nodes": [
+"wooden_bookshelf_worn"
+]
+},
+"wooden_bucket_01": {
+"mats": {
+"wooden_bucket_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.184,
+-0.172,
+0.0,
+0.183,
+0.17,
+0.55
+],
+"tris": 5116,
+"nodes": [
+"wooden_bucket_01",
+"wooden_bucket_01_handle"
+]
+},
+"wooden_candlestick": {
+"mats": {
+"wooden_candlestick": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.049,
+-0.049,
+-0.0,
+0.049,
+0.049,
+0.22
+],
+"tris": 14000,
+"nodes": [
+"wooden_candlestick"
+]
+},
+"wooden_crate_01": {
+"mats": {
+"wooden_crate_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.413,
+-0.213,
+-0.008,
+0.413,
+0.196,
+0.342
+],
+"tris": 6576,
+"nodes": [
+"wooden_crate_01",
+"wooden_crate_01_latch",
+"wooden_crate_01_lid"
+]
+},
+"wooden_lantern_01": {
+"mats": {
+"wooden_lantern_01": {
+"alpha": "OPAQUE",
+"glass": false,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+},
+"wooden_lantern_01_glass": {
+"alpha": "BLEND",
+"glass": true,
+"tex": [
+"col",
+"orm",
+"nor"
+]
+}
+},
+"bb": [
+-0.111,
+-0.124,
+-0.011,
+0.111,
+0.111,
+0.519
+],
+"tris": 8321,
+"nodes": [
+"wooden_lantern_01",
+"wooden_lantern_01_door",
+"wooden_lantern_01_handle"
+]
+}
+}
