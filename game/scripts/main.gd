@@ -232,6 +232,8 @@ func _shots() -> void:
 	for x in a:
 		near = near or (int(x) >= shot_n and int(x) - shot_n < int(G.args.get("lead", "6")))
 	RenderingServer.render_loop_enabled = near
+	if G.args.has("prof") and near:
+		print("SHOTF %d %d ms" % [shot_n, Time.get_ticks_msec()])
 	# view=x,y,z,yaw,pitch;...  one camera position per shot
 	if G.args.has("view") and G.player and not busy:
 		var vs: PackedStringArray = String(G.args.view).split(";")

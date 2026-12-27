@@ -26,11 +26,14 @@ void fragment() {
 		col += vec3(2.6, 0.95, 0.30) * exp(-max(ang - R, 0.0) * (30.0 - 15.0 * rays)) * smoothstep(R - 0.006, R + 0.004, ang) * (1.0 + rage);
 		col *= mix(0.0, 1.0, smoothstep(R - 0.006, R + 0.002, ang));
 	} else {
-		float st = pow(texture(g_noise, d.xz / (abs(d.y) + 0.35) * 1.7).b, 26.0) * 60.0 * step(0.02, d.y);
+		// points of cold light, and very faintly the underside of a surface a long way up
+		vec2 g = d.xz / (abs(d.y) + 0.30) * 26.0; vec2 ci = floor(g); vec3 hs = fract(sin(vec3(dot(ci, vec2(127.1, 311.7)), dot(ci, vec2(269.5, 183.3)), dot(ci, vec2(419.2, 371.9)))) * 43758.5453);
+		float sd = length(fract(g) - 0.2 - hs.xy * 0.6); float st = smoothstep(0.075, 0.0, sd) * step(0.80, hs.z) * (0.35 + 0.65 * fract(hs.z * 57.0)) * smoothstep(0.03, 0.30, d.y) * (0.75 + 0.25 * sin(g_time * (1.0 + hs.x * 2.0) + hs.y * 6.0));
 		float cl = smoothstep(0.40, 0.75, n * 0.6 + n2 * 0.4);
-		col = vec3(0.004, 0.009, 0.014) + vec3(0.02, 0.05, 0.07) * cl * exp(-ang * 1.1) + vec3(0.5, 0.65, 0.7) * st * (1.0 - cl) * 0.5;
-		float R = 0.09; float f = smoothstep(R + 0.003, R - 0.003, ang); col = mix(col, vec3(1.3, 1.55, 1.5) * (0.55 + 0.6 * texture(g_noise, p * 2.2).r), f); col += vec3(0.22, 0.34, 0.36) * exp(-max(ang - R, 0.0) * 9.0);
-		col = mix(col, vec3(0.5, 0.02, 0.01) * (0.3 + cl) , rage * 0.7);
+		vec2 cu = d.xz / (abs(d.y) + 0.22); float ca = 1.0 - abs(texture(g_noise, cu * 0.34 + g_time * 0.003).g + texture(g_noise, cu * 0.51 - g_time * 0.0024).r - 1.0); ca = pow(clamp(ca, 0.0, 1.0), 14.0);
+		col = vec3(0.003, 0.007, 0.011) + vec3(0.016, 0.042, 0.058) * cl * exp(-ang * 1.1) + vec3(0.55, 0.70, 0.75) * st * (1.0 - cl * 0.8) + vec3(0.020, 0.050, 0.058) * ca * smoothstep(0.02, 0.45, d.y) * (0.4 + exp(-ang * 1.4));
+		float R = 0.09; float f = smoothstep(R + 0.003, R - 0.003, ang); col = mix(col, vec3(0.62, 0.76, 0.74) * (0.35 + 0.9 * texture(g_noise, p * 2.2).r), f); col += vec3(0.07, 0.12, 0.13) * exp(-max(ang - R, 0.0) * 9.0) * (1.0 - f);
+		col = mix(col, dot(col, vec3(0.5, 0.4, 0.5)) * vec3(2.6, 0.30, 0.12) + vec3(0.10, 0.007, 0.004) * cl * cl + vec3(0.9, 0.10, 0.03) * ca * 0.09 * smoothstep(0.02, 0.45, d.y), rage);
 	}
 	ALBEDO = col * power;
 }

@@ -830,6 +830,16 @@ class Answerer extends Boss:
 		add_child(chest)
 		chest.position = Vector3(0, 2.9, -.5)
 		mat.set_shader_parameter("emi", 6.0)
+		# your own drowned body, worn like a coat
+		var r := Enemy.load_rig("diver")
+		skin = r.mesh
+		skin.owner = null
+		skin.reparent(sk, false)
+		skin.skeleton = NodePath("..")
+		r.root.queue_free()
+		r.mat.set_shader_parameter("emi", 3.0)
+		mesh.visible = false
+	var skin: MeshInstance3D
 	func _armor(dm: float, i: Dictionary) -> float:
 		if lock:
 			return 0
@@ -853,6 +863,13 @@ class Answerer extends Boss:
 		S.at("devil_roar", center(), 8, 140)
 		G.player.shake(1)
 		UI.unreal = 1
+		if skin:
+			skin.queue_free()
+			skin = null
+			mesh.visible = true
+			for i in 5:
+				Fx.burst("gore", center() + G.rv(1.0), G.rv(1), 2.4, 3)
+			S.at("gore_burst", center(), 8, 90)
 		ring(global_position + Vector3.UP * .15, 11, 28, 22, Color(1, .4, .15))
 		if on_phase.is_valid():
 			on_phase.call(phase)

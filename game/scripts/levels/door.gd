@@ -1,7 +1,7 @@
 extends Level
 ## The Low Door. His kitchen, his table, and the sea where the garden was.
 var skym: ShaderMaterial; var kit_n := []; var low: Door; var boss; var seat := {}; var lowl: OmniLight3D; var lows: SpotLight3D; var gate_l: OmniLight3D; var moon: SpotLight3D; var moonl: OmniLight3D; var bulb: OmniLight3D; var ring_b := []; var crowd := []; var walkers := false
-var hold_on := false; var ht := 0.0; var gap := 0.0; var full := 0.0; var evi := 0; var cr: Label; var bar: ColorRect; var hp: Label; var layer: CanvasLayer; var kn := 0.0; var creak := 0.0; var ended := false; var gl: OmniLight3D; var gs: SpotLight3D; var hands: Node3D
+var hold_on := false; var ht := 0.0; var gap := 0.0; var full := 0.0; var evi := 0; var cr: Label; var bar: ColorRect; var hp: Label; var layer: CanvasLayer; var kn := 0.0; var creak := 0.0; var ended := false; var gl: OmniLight3D; var gs: SpotLight3D; var back: MeshInstance3D; var me := {}
 const LD := Vector3(0, .32, -26.0)
 const HT := 126.0
 const AIR := {fog = Color(.05, .085, .095), dens = .010, amb = Color(.13, .19, .22), ambe = 1.5, wet = .3, corrupt = 0.0, far = .010, expo = 1.6, sat = .82, contrast = 1.05, bg = Color(.004, .008, .011), gain = Vector3(.95, 1.02, 1.06), fogl = .6}
@@ -73,7 +73,7 @@ func _sea() -> void:
 	K.box(Vector3(34, 4, -118), Vector3(9, 22, 9), "moss", .2)
 	K.lathe(Vector3(34, 15, -118), [Vector2(6.4, 0), Vector2(.2, 17), Vector2(0, 17)], 4, "slate", false)
 	K.solid = true
-	moon = spot(Vector3(-9, 34, -70), Vector3(0, 0, 6), Color(.58, .78, .84), 90, 130, 24, {fog = .3, shadow = true, far = 300.0, spec = .5})
+	moon = spot(Vector3(-9, 34, -70), Vector3(0, 0, 6), Color(.58, .78, .84), 90, 130, 24, {fog = .3, shadow = true, far = 300.0, spec = .12})
 	moonl = light(Vector3(0, 16, 4), Color(.40, .60, .68), 20, 52, {far = 200.0, fog = .1, spec = .1})
 	dust(Vector3(0, 3, 6), Vector3(50, 6, 70), 160, Color(.8, .95, 1, .28))
 	fogbox(Vector3(0, .1, 4), Vector3(90, 1.8, 110), .07, Color(.4, .55, .6))
@@ -113,7 +113,7 @@ func _kitchen() -> void:
 			k.lathe(q[0], [Vector2(.4 * q[1], 0), Vector2(q[1], .018), Vector2(q[1], .024), Vector2(.6 * q[1], .010), Vector2(0, .008)], 22, "plaster")
 		k.lathe(Vector3(0, 2.18, 1.4), [Vector2(.17, 0), Vector2(.16, .02), Vector2(.09, .20), Vector2(.02, .22), Vector2(.006, .3), Vector2(.006, 40)], 14, "plaster")
 	, Vector3(0, .05, 0)))
-	bulb = light(Vector3(0, 2.2, 1.4), Color(1, .76, .46), 7.0, 11, {flick = .05, shadow = true, fog = 1.2})
+	bulb = light(Vector3(0, 2.2, 1.4), Color(1, .76, .46), 2.6, 11, {flick = .05, shadow = true, fog = .6, att = .7})
 	var pn := npc("answerer", Vector3(0, .05, .12), 0, "sitting-idle", 1.0)
 	seat = pn
 	note("do_table", Vector3(.55, .88, 1.75), 20)
@@ -189,12 +189,12 @@ func _fight() -> void:
 	UI.card("THE ANSWERER", "He has never once lied to you")
 	boss.intro = false
 	boss.fell.connect(_fell)
-	if G.args.has("skipboss"):
-		boss.hp = 1
+	for i in int(G.args.get("phase", "0")):
+		boss._shift()
 func _phase(p: int) -> void:
 	if p == 1:
 		S.say("do10")
-		create_tween().tween_method(func(v): skym.set_shader_parameter("rage", v), .35, 1.0, 3.0)
+		create_tween().tween_method(func(v): skym.set_shader_parameter("rage", v), .35, .72, 3.0)
 		create_tween().tween_property(moonl, "light_color", Color(.85, .22, .14), 3.0)
 		create_tween().tween_property(moon, "light_color", Color(1, .35, .25), 3.0)
 		air(AIR.merged({fog = Color(.13, .04, .03), amb = Color(.24, .10, .09), gain = Vector3(1.06, .95, .93)}, true), 3.0)
@@ -237,15 +237,15 @@ func _ready_low() -> void:
 # ------------------------------------------------------------------ the door
 func _low() -> void:
 	K.chunk = "low"
-	K.box(LD + Vector3(0, -.24, -1.2), Vector3(5.4, .5, 6.4), "ashlar", .06)
-	K.box(LD + Vector3(0, -.36, 2.3), Vector3(5.0, .28, .8), "ashlar", .05)
+	K.box(LD + Vector3(0, -.24, -1.2), Vector3(5.4, .5, 6.4), "stone", .06)
+	K.box(LD + Vector3(0, -.36, 2.3), Vector3(5.0, .28, .8), "stone", .05)
 	for s in [-1.0, 1.0]:
-		K.box(LD + Vector3(s * 1.15, 1.2, -.1), Vector3(1.0, 2.4, 1.1), "ashlar", .08)
-		K.box(LD + Vector3(s * 1.15, 2.6, -.1), Vector3(1.2, .3, 1.3), "ashlar", .06)
-		candles(LD + Vector3(s * 1.9, .01, .9), 8, .35, {e = 1.8, r = 6})
-	K.box(LD + Vector3(0, 2.75, -.1), Vector3(3.6, .8, 1.0), "ashlar", .1)
-	K.box(LD + Vector3(0, 2.02, -.1), Vector3(1.4, .74, .9), "ashlar", .05)
-	K.arch_trim(LD + Vector3(0, 0, .46), Kit.arch2(1.24, 1.2, 1.68, 7), .08, .2, "ashlar")
+		K.box(LD + Vector3(s * 1.15, 1.2, -.1), Vector3(1.0, 2.4, 1.1), "stone", .08)
+		K.box(LD + Vector3(s * 1.15, 2.6, -.1), Vector3(1.2, .3, 1.3), "stone", .06)
+		candles(LD + Vector3(s * 1.95, .01, .9), 9, .35, {e = 1.1, r = 6})
+	K.box(LD + Vector3(0, 2.75, -.1), Vector3(3.6, .8, 1.0), "stone", .1)
+	K.box(LD + Vector3(0, 2.02, -.1), Vector3(1.4, .74, .9), "stone", .05)
+	K.arch_trim(LD + Vector3(0, 0, .46), Kit.arch2(1.24, 1.2, 1.68, 7), .08, .2, "stone")
 	low = door(LD, 0, "church", {w = 1.2, h = 1.62, manual = false, keep = false, time = 3.4})
 	lowl = light(LD + Vector3(0, .9, .7), Color(1, .78, .5), 1.2, 6, {fog = 2, flick = .1})
 	gate_l = light(LD + Vector3(0, .9, -1.4), Color(.86, .95, 1), 0.0, 14, {fog = 8, far = 90.0})
@@ -259,19 +259,57 @@ func _opened() -> void:
 	S.at("knock", LD + Vector3.UP, -4, 40)
 	await shot(E + Vector3(0, .3, .9), LD + Vector3(0, .9, 0), E, LD + Vector3(0, .85, 0), 1.8, 54)
 	low.open()
+	for q in fl:
+		if q[0] == lowl:
+			q[1] = .8
 	S.play("draught", 2)
-	create_tween().tween_property(gate_l, "light_energy", 16.0, 2.6)
-	create_tween().tween_property(lows, "light_energy", 70.0, 2.6)
+	create_tween().tween_property(gate_l, "light_energy", .8, 2.6)
+	create_tween().tween_property(lows, "light_energy", 16.0, 2.6)
+	back = MeshInstance3D.new()
+	var bq := QuadMesh.new()
+	bq.size = Vector2(9, 9)
+	back.mesh = bq
+	back.position = LD + Vector3(0, 1.3, -4.3)
+	add_child(back)
+	var bm := _glare(Color(.62, .82, .90), 0.0)
+	back.material_override = bm
+	create_tween().tween_method(func(v): bm.set_shader_parameter("e", v), 0.0, 1.1, 2.6)
 	S.say("do12")
 	await shot(E, LD + Vector3(0, .85, 0), E + Vector3(0, -.05, -.3), LD + Vector3(0, .85, -.6), 3.6, 52)
-	# a diver, and a lamp
-	var nl := npc("diver", LD + Vector3(0, -.02, -3.4), 0, "walk-lantern" if _has_anim("walk-lantern") else "walk", 1.0)
-	var lamp := light(LD + Vector3(.3, 1.0, -2.8), Color(1, .97, .9), 9, 9, {fog = 4})
+	# somebody in a diver's hood, with a lamp, and all the daylight there is behind them
+	var nl := npc("diver", LD + Vector3(0, -.02, -3.4), 0, "walk", .97)
+	var sil := StandardMaterial3D.new()
+	sil.albedo_color = Color(.006, .009, .012)
+	sil.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	nl.mesh.material_override = sil
+	nl.root.scale = Vector3(.86, .95, .9)
+	var coat := piece(func(k):
+		k.solid = false
+		k.lathe(Vector3.ZERO, [Vector2(.36, .34), Vector2(.33, .5), Vector2(.27, .85), Vector2(.225, 1.08), Vector2(.25, 1.26), Vector2(.255, 1.40), Vector2(.21, 1.49), Vector2(.12, 1.54), Vector2(.125, 1.60), Vector2(.155, 1.70), Vector2(.145, 1.80), Vector2(.09, 1.87), Vector2(0, 1.89)], 28, "hessian", true)
+	, Vector3.ZERO, false)
+	remove_child(coat)
+	nl.root.add_child(coat)
+	coat.scale = Vector3(1, 1, .72)
+	for c in coat.find_children("*", "MeshInstance3D", true, false):
+		c.material_override = sil
+	var hood := BoneAttachment3D.new()
+	nl.sk.add_child(hood)
+	hood.bone_name = "head"
+	var hl := MeshInstance3D.new()
+	var hq := QuadMesh.new()
+	hq.size = Vector2(1.3, 1.3)
+	hl.mesh = hq
+	hl.material_override = _glare(Color(1, .97, .88), 3.2, true)
+	add_child(hl)
+	var follow := func(): hl.global_position = hood.global_position + Vector3(.02, .10, .26)
+	get_tree().process_frame.connect(follow)
+	nl.root.tree_exiting.connect(func(): get_tree().process_frame.disconnect(follow); hl.queue_free())
+	var lamp := light(LD + Vector3(.1, 1.7, -2.6), Color(1, .97, .9), 1.2, 7, {fog = 2})
 	create_tween().tween_property(nl.root, "position:z", LD.z - 1.15, 3.6)
 	create_tween().tween_property(lamp, "position:z", LD.z - .6, 3.6)
 	var F := LD + Vector3(0, 1.45, -1.1)
 	await _line("en1", E + Vector3(0, -.05, -.3), LD + Vector3(0, .85, -.6), E + Vector3(0, -.05, -.7), F + Vector3(0, -.3, 0), 48, .5)
-	nl.ap.play("help-one-arm" if _has_anim("help-one-arm") else "idle-subtle", .4)
+	nl.ap.play("help-one-arm", .4)
 	K.solid = false
 	var rope := piece(func(k): k.solid = false; k.sweep(PackedVector3Array([Vector3(.32, 1.0, -.7), Vector3(.36, .5, -.3), Vector3(.2, .04, .3), Vector3(-.2, .03, 1.0), Vector3(.1, .03, 1.7)]), [Vector2(-.018, -.018), Vector2(.018, -.018), Vector2(.018, .018), Vector2(-.018, .018)], Vector3.UP, "hessian", true), LD, false)
 	S.at("rope_drag", LD, 0, 20)
@@ -311,6 +349,7 @@ func _opened() -> void:
 	nl.root.queue_free()
 	lamp.queue_free()
 	rope.queue_free()
+	back.queue_free()
 	mark("shut")
 	await G.wait(1.0)
 	S.say("en10", {vol = -5})
@@ -320,11 +359,21 @@ func _opened() -> void:
 	await S.said()
 	ckpt("hold", Vector3(0, .1, -20), 0)
 	_hold()
-func _has_anim(n: String) -> bool:
-	var a = seat.ap if seat else null
-	if a == null and boss and is_instance_valid(boss):
-		a = boss.get("ap")
-	return a != null and a.has_animation(n)
+func _glare(c: Color, e: float, face := false) -> ShaderMaterial:
+	var m := ShaderMaterial.new()
+	var h := Shader.new()
+	h.code = """shader_type spatial;
+render_mode unshaded, blend_add, depth_draw_never, cull_disabled, shadows_disabled, fog_disabled;
+uniform vec3 c; uniform float e; uniform bool face; global uniform float g_time;
+void vertex() { if (face) { MODELVIEW_MATRIX = VIEW_MATRIX * mat4(INV_VIEW_MATRIX[0], INV_VIEW_MATRIX[1], INV_VIEW_MATRIX[2], MODEL_MATRIX[3]); } }
+void fragment() { vec2 p = UV * 2.0 - 1.0; float r = length(p); float a = atan(p.y, p.x);
+	float g = pow(max(1.0 - r, 0.0), 3.0) * 0.5 + smoothstep(0.10, 0.04, r) * float(face) + pow(max(1.0 - r, 0.0), 2.0) * 0.10 * pow(abs(sin(a * 3.0 + g_time * 0.05)), 12.0);
+	ALBEDO = c * e * g; ALPHA = 1.0; }"""
+	m.shader = h
+	m.set_shader_parameter("c", Vector3(c.r, c.g, c.b))
+	m.set_shader_parameter("e", e)
+	m.set_shader_parameter("face", face)
+	return m
 
 # ------------------------------------------------------------------ hold it
 func _hold() -> void:
@@ -346,7 +395,10 @@ func _hold() -> void:
 	gs = spot(LD + Vector3(0, .9, -1.6), LD + Vector3(0, .8, 4), Color(.9, .96, 1), 0.0, 12, 34, {fog = 10, shadow = true})
 	light(LD + Vector3(-.7, 1.5, 1.5), Color(1, .66, .36), 2.0, 4, {flick = .12})
 	text("THREE KNOCKS ARE LOVE.\nDO NOT ANSWER.", LD + Vector3(0, 1.93, .37), 0, .125, Color(.95, .78, .5), true)
-	G.add_lore("do_last")
+	if not "do_last" in G.run.lore:
+		G.run.lore.append("do_last")
+	me = npc("diver", LD + Vector3(.02, .01, .66), 176, "push")
+	me.ap.speed_scale = .35
 	layer = CanvasLayer.new()
 	layer.layer = 20
 	add_child(layer)
@@ -365,14 +417,14 @@ func _hold() -> void:
 	hp.text = "HOLD   " + (OS.get_keycode_string(_usekey()) if _usekey() else "E")
 	hp.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	root.add_child(hp)
-	hp.position = Vector2(V.x * .5 - 300, V.y * .80)
+	hp.position = Vector2(V.x * .5 - 300, V.y * .905)
 	hp.size.x = 600
 	bar = ColorRect.new()
 	bar.color = Color(1, .30, .12, .9)
 	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(bar)
 	if not ccam:
-		await shot(LD + Vector3(0, 1.0, 1.2), LD + Vector3(0, .9, 0), LD + Vector3(0, 1.0, 1.2), LD + Vector3(0, .9, 0), .05, 50)
+		await shot(LD + Vector3(-1.15, 1.42, 2.1), LD + Vector3(.1, 1.0, 0), LD + Vector3(-1.15, 1.42, 2.1), LD + Vector3(.1, 1.0, 0), .05, 50)
 	ccam.current = true
 	S.stop_loops(.5)
 	S.loop("amb", "amb_deep", -14)
@@ -387,7 +439,7 @@ func _usekey() -> int:
 	return 0
 const EV := [[6.0, "hd1"], [16.0, "hd2"], [27.0, "hd3"], [40.0, "hd5"], [54.0, "hd4"], [66.0, "hd6"], [84.0, "hd7"]]
 func _holding(d: float) -> void:
-	var h: bool = Input.is_action_pressed("use") or Input.is_action_pressed("fire") or G.bot
+	var h: bool = Input.is_action_pressed("use") or Input.is_action_pressed("fire") or G.bot or G.args.has("auto")
 	var sp := 12.0 if G.bot else 1.0
 	if h:
 		gap = move_toward(gap, 0, d * .55)
@@ -410,13 +462,15 @@ func _holding(d: float) -> void:
 	var j := (.004 + .03 * gap) if not h else .0025
 	var push := .10 if h else 0.0
 	ccam.fov = lerpf(ccam.fov, 46 if h else 52, 1 - exp(-3 * d))
-	var tp := LD + Vector3(-.28, 1.08, 1.22 - push) + Vector3(sin(G.t * 1.3), sin(G.t * 1.7), 0) * .008 + G.rv(j)
-	ccam.look_at_from_position(ccam.position.lerp(tp, 1 - exp(-4 * d)) if ccam.position.distance_to(tp) < 2 else tp, LD + Vector3(.18, .98, 0))
+	var tp := LD + Vector3(-1.15, 1.42, 2.1 - push) + Vector3(sin(G.t * 1.3), sin(G.t * 1.7), 0) * .008 + G.rv(j)
+	ccam.look_at_from_position(ccam.position.lerp(tp, 1 - exp(-4 * d)) if ccam.position.distance_to(tp) < 2 else tp, LD + Vector3(.80, 1.12, 0))
+	me.root.position.z = LD.z + .66 + gap * .34
+	me.root.position.y = LD.y + .01 + (sin(G.t * 9) * .006 if gap > .02 else 0.0)
 	var V := get_viewport().get_visible_rect().size
 	cr.position.y = lerpf(V.y * .98, -cr.size.y - 20, clampf(ht / (HT - 16.0), 0, 1))
 	hp.modulate.a = (.0 if h and ht > 7 else (.55 + .45 * sin(G.t * 5))) if ht < HT - 10 else 0.0
 	bar.size = Vector2(gap * 420, 3)
-	bar.position = Vector2(V.x * .5 - gap * 210, V.y * .87)
+	bar.position = Vector2(V.x * .5 - gap * 210, V.y * .972)
 	kn -= d * sp
 	if kn < 0 and ht < HT - 22:
 		kn = lerpf(13.0, 19.0, ht / HT)
@@ -458,10 +512,15 @@ func _done() -> void:
 	var rope := piece(func(k): k.solid = false; k.sweep(PackedVector3Array([Vector3(.14, .02, -1.6), Vector3(.12, .02, -.5), Vector3(.18, .02, 0), Vector3(.02, .02, .35), Vector3(.24, .02, .62), Vector3(.08, .03, .84)]), [Vector2(-.016, -.016), Vector2(.016, -.016), Vector2(.016, .016), Vector2(-.016, .016)], Vector3.UP, "hessian", true), LD + Vector3(0, 0, -1.3), false)
 	S.at("rope_drag", LD, 2, 20)
 	create_tween().tween_property(rope, "position:z", LD.z, 3.4).set_trans(Tween.TRANS_SINE)
-	await shot(ccam.position, LD + Vector3(.1, .5, .1), LD + Vector3(-.2, .72, 1.25), LD + Vector3(.14, .02, .35), 4.6, 44)
+	me.ap.play("idle-hurt", .9)
+	create_tween().tween_property(me.root, "position", LD + Vector3(-1.0, .01, 1.25), 1.6)
+	await shot(ccam.position, LD + Vector3(.5, .8, .1), LD + Vector3(.75, .62, 1.75), LD + Vector3(.10, .10, .30), 5.0, 44)
 	# and he ties it to the handle, on the inside
 	UI.do_fade(1, 1.2)
 	await G.wait(1.6 if not G.bot else .2)
+	me.root.queue_free()
+	me = npc("diver", LD + Vector3(-.42, .01, .50), 8, "sit-ground-crying")
+	me.ap.speed_scale = .5
 	rope.queue_free()
 	piece(func(k):
 		k.solid = false
@@ -474,12 +533,12 @@ func _done() -> void:
 	, LD, false)
 	UI.do_fade(0, 1.6)
 	S.say("hd8")
-	await shot(LD + Vector3(-.4, .95, 1.05), LD + Vector3(.02, .68, .1), LD + Vector3(-.5, 1.1, 1.7), LD + Vector3(.0, .78, 0), 9.0, 42)
+	await shot(LD + Vector3(.42, .84, 1.0), LD + Vector3(.02, .68, .1), LD + Vector3(.7, .95, 2.2), LD + Vector3(-.12, .66, 0), 9.0, 42)
 	ended = true
 	G.profile.finished = true
 	if not G.args.has("nosave"):
 		G.save_profile()
-	await shot(LD + Vector3(-.5, 1.1, 1.7), LD + Vector3(0, .78, 0), LD + Vector3(0, 2.4, 13), LD + Vector3(0, 1.6, 0), 9.0, 42)
+	await shot(LD + Vector3(.7, .95, 2.2), LD + Vector3(-.12, .66, 0), LD + Vector3(0, 2.2, 15), LD + Vector3(0, 1.9, 0), 11.0, 42)
 	UI.do_fade(1, 3.0)
 	await G.wait(3.4 if not G.bot else .3)
 	var t1: Label = UI._lab("DREAD", 120, UI.fell)
@@ -514,6 +573,12 @@ func begin(cp: String) -> void:
 		_hold()
 		return
 	S.music("door", 0)
+	match G.args.get("scene", ""):
+		"sit": _sit(); return
+		"fight": _clear_kitchen(); G.player.place(Vector3(0, .1, 6.0), 0); _fight(); return
+		"open": _clear_kitchen(); lowl.light_energy = 7.0; _opened(); return
+		"hold": _clear_kitchen(); _hold(); return
+		"tie": _clear_kitchen(); _hold(); ht = HT - 1.0; evi = 7; return
 	if has("ans_dead"):
 		_ready_low()
 		return

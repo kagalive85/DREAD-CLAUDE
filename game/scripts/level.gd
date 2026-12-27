@@ -1519,7 +1519,7 @@ func shot(a: Vector3, la: Vector3, b: Vector3, lb: Vector3, time: float, fov := 
 	if not ccam:
 		ccam = Camera3D.new()
 		ccam.near = .03
-		ccam.far = 220
+		ccam.far = 420
 		add_child(ccam)
 	ccam.fov = fov
 	ccam.current = true

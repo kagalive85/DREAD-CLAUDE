@@ -267,6 +267,8 @@ func _process(d: float) -> void:
 		hit_kind = 0
 	sub_t -= d
 	sub_l.modulate.a = move_toward(sub_l.modulate.a, 1.0 if sub_t > 0 else 0.0, d * 5)
+	sub_l.offset_top = -210 - 62 * barsv
+	sub_l.offset_bottom = -96 - 62 * barsv
 	bark_t -= d
 	bark_l.modulate.a = move_toward(bark_l.modulate.a, 1.0 if bark_t > 0 else 0.0, d * 5)
 	obj_t -= d
