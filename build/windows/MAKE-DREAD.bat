@@ -4,11 +4,13 @@ title DREAD
 cd /d "%~dp0"
 echo.
 echo   Joining 7 parts into DREAD-Windows.zip ...
-for /L %%i in (1,1,7) do if not exist "DREAD-Windows.zip.00%%i" (
-  echo   Missing part: DREAD-Windows.zip.00%%i
-  echo   Clone or download the repository again.
-  goto fail
-)
+if not exist "DREAD-Windows.zip.001" goto missing
+if not exist "DREAD-Windows.zip.002" goto missing
+if not exist "DREAD-Windows.zip.003" goto missing
+if not exist "DREAD-Windows.zip.004" goto missing
+if not exist "DREAD-Windows.zip.005" goto missing
+if not exist "DREAD-Windows.zip.006" goto missing
+if not exist "DREAD-Windows.zip.007" goto missing
 copy /b "DREAD-Windows.zip.001"+"DREAD-Windows.zip.002"+"DREAD-Windows.zip.003"+"DREAD-Windows.zip.004"+"DREAD-Windows.zip.005"+"DREAD-Windows.zip.006"+"DREAD-Windows.zip.007" "DREAD-Windows.zip" >nul
 if errorlevel 1 (
   echo   Could not write the zip. About 2.5 GB of free space is needed.
@@ -32,6 +34,9 @@ echo   Starting DREAD.exe ...
 start "" /d "%~dp0DREAD" "%~dp0DREAD\DREAD.exe"
 timeout /t 6 >nul
 exit /b 0
+:missing
+echo   A part is missing. All seven files DREAD-Windows.zip.001 to .007 must be in this folder.
+echo   Clone or download the repository again.
 :fail
 echo.
 pause
