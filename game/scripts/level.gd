@@ -752,6 +752,78 @@ func ckpt(sid: String, p: Vector3, yaw: float) -> void:
 	G.run.hp = maxf(G.run.hp, G.max_hp() * .5)
 	G.save_run()
 	UI.note("REMEMBERED", "")
+## the tall one, seen and not fought: stands at a, drifts to b, reaches, and goes out like a lamp
+func apparition(a: Vector3, b: Vector3, hold := 4.0, sc := .82) -> void:
+	var ry := rad_to_deg(atan2(-(b - a).x, -(b - a).z)) + 180.0
+	var f := npc("fathom", a, ry, "levitate-idle", sc)
+	var dv := (b - a).normalized()
+	var l := light(a + Vector3.UP * 1.9 + dv * .9, Color(.55, .85, 1), 0.0, 10, {fog = 7, shadow = true})
+	create_tween().tween_property(l, "light_energy", 6.0, 1.4)
+	S.at("fathom_alert", a + Vector3.UP * 1.5, 2, 45)
+	S.at("rope_drag", a, 2, 30)
+	lamp_gutter = 1.6
+	await G.wait(1.4)
+	if not is_instance_valid(f.root):
+		return
+	create_tween().tween_property(f.root, "position", b, 3.6).set_trans(Tween.TRANS_SINE)
+	create_tween().tween_property(l, "position", b + Vector3.UP * 1.9 + dv * .9, 3.6).set_trans(Tween.TRANS_SINE)
+	await G.wait(3.8)
+	S.at("fathom_reach", b + Vector3.UP * 1.5, 2, 40)
+	await G.wait(hold)
+	if not is_instance_valid(f.root):
+		return
+	lamp_gutter = .8
+	create_tween().tween_property(l, "light_energy", 0.0, .5)
+	await G.wait(.45)
+	if is_instance_valid(f.root):
+		f.root.queue_free()
+## a leak: steam forced out along dv
+func steam(p: Vector3, dv := Vector3.UP, s := 1.0, c := Color(.8, .75, .7, .10)) -> void:
+	var g := GPUParticles3D.new()
+	g.amount = 14
+	g.lifetime = 2.6
+	g.preprocess = 2.6
+	var m := ParticleProcessMaterial.new()
+	m.direction = dv
+	m.spread = 12
+	m.initial_velocity_min = 1.2 * s
+	m.initial_velocity_max = 2.2 * s
+	m.gravity = Vector3(0, .5, 0)
+	m.damping_min = .5
+	m.damping_max = .9
+	m.scale_min = .5 * s
+	m.scale_max = 1.1 * s
+	m.angle_min = 0
+	m.angle_max = 360
+	var cv := Curve.new()
+	cv.add_point(Vector2(0, .25))
+	cv.add_point(Vector2(1, 1))
+	var ct := CurveTexture.new()
+	ct.curve = cv
+	m.scale_curve = ct
+	var gr := Gradient.new()
+	gr.offsets = PackedFloat32Array([0, .15, 1])
+	gr.colors = PackedColorArray([Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 0)])
+	var gt := GradientTexture1D.new()
+	gt.gradient = gr
+	m.color_ramp = gt
+	g.process_material = m
+	var q := QuadMesh.new()
+	q.size = Vector2.ONE * 1.6
+	var mt := StandardMaterial3D.new()
+	mt.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+	mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mt.albedo_texture = load("res://assets/fx/smoke%d.png" % (randi() % 4))
+	mt.albedo_color = c
+	mt.vertex_color_use_as_albedo = true
+	mt.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	mt.proximity_fade_enabled = true
+	mt.proximity_fade_distance = .7
+	q.material = mt
+	g.draw_pass_1 = q
+	g.position = p
+	g.visibility_aabb = AABB(Vector3.ONE * -5 * s, Vector3.ONE * 10 * s)
+	add_child(g)
 var skyn: MeshInstance3D
 func sky(sun: Vector3, mode := 0.0, power := 1.0) -> ShaderMaterial:
 	skyn = MeshInstance3D.new()

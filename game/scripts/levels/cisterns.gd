@@ -243,23 +243,7 @@ func _sump() -> void:
 	for q in [Vector3(.6, -8.2, -78), Vector3(1.8, -8.2, -91)]:
 		light(q, Color(.3, .75, .8), 2.0, 7, {fog = 2})
 func _reach() -> void:
-	var f := npc("fathom", Vector3(6.6, Y, -66.4), -90, "levitate-idle", .82)
-	var l := light(Vector3(5.6, Y + 1.7, -66.4), Color(.55, .85, 1), 0.0, 9, {fog = 7, shadow = true})
-	create_tween().tween_property(l, "light_energy", 6.0, 1.4)
-	S.at("fathom_alert", Vector3(6, Y + 1.5, -66.4), 4, 40)
-	S.at("rope_drag", Vector3(5, Y, -66.4), 2, 30)
-	lamp_gutter = 1.4
-	await G.wait(1.4)
-	var tw := create_tween()
-	tw.tween_property(f.root, "position:x", 5.0, 3.6).set_trans(Tween.TRANS_SINE)
-	await G.wait(3.8)
-	S.at("fathom_reach", Vector3(4, Y + 1.5, -66.4), 4, 40)
-	await G.wait(4.5)
-	create_tween().tween_property(f.root, "position:x", 14.0, 5.0)
-	create_tween().tween_property(l, "light_energy", 0.0, 4.0)
-	await G.wait(5.0)
-	if is_instance_valid(f.root):
-		f.root.queue_free()
+	await apparition(Vector3(6.6, Y, -66.4), Vector3(5.0, Y, -66.4))
 
 # ------------------------------------------------------------------ the Raft
 func _basin() -> void:
