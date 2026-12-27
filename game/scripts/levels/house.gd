@@ -1,10 +1,12 @@
 extends Level
 ## 14 Tarn Road. Built by someone who has only ever had it described.
 var L := 1; var D0: Door; var D1: Door; var D2: Door; var D3: Door; var Dn: Door; var Db: Door; var stair_gate: Node3D; var bulbs := []; var per := {1: [], 2: [], 3: [], 4: []}; var busy := false; var ring_t := -1.0; var ph: Node3D; var fa: Node3D; var tv: OmniLight3D; var wat := {}; var cong; var clock_t := 0.0; var swing: Node3D
+const KW := "plaster"
 const YELLOW := Color(1, .80, .52)
 func build() -> void:
 	L = {"l2": 2, "l3": 3, "street": 4}.get(G.run.cp, 1)
 	tail = "small"
+	nav_r = .2
 	director.amb = ["far_door", "far_creak", "far_kid", "far_crawl", "far_cry"]
 	starts[""] = [Vector3(0, .05, 1.5), 0.0]
 	starts["l2"] = [Vector3(0, .05, 1.5), 0.0]
@@ -70,9 +72,9 @@ func _ground() -> void:
 	_w(Vector3(-7.1, 0, -8), Vector3(-1.1, 0, -8))
 	_w(Vector3(-7.1, 0, -2), Vector3(-1.1, 0, -2))
 	_w(Vector3(-7.1, 0, -8), Vector3(-7.1, 0, -2), [{x = 3.0, w = 1.9, h = 1.3, y = .8}])
-	_w(Vector3(-4, 0, -18), Vector3(3.4, 0, -18), [{x = 4.0, w = .96, h = 2.08}], "plaster2")
-	_w(Vector3(-4, 0, -18), Vector3(-4, 0, -12), [], "plaster2")
-	_w(Vector3(3.4, 0, -18), Vector3(3.4, 0, -12), [{x = 2.6, w = 1.7, h = 1.1, y = 1.05}], "plaster2")
+	_w(Vector3(-4, 0, -18), Vector3(3.4, 0, -18), [{x = 4.0, w = .96, h = 2.08}], KW)
+	_w(Vector3(-4, 0, -18), Vector3(-4, 0, -12), [], KW)
+	_w(Vector3(3.4, 0, -18), Vector3(3.4, 0, -12), [{x = 2.6, w = 1.7, h = 1.1, y = 1.05}], KW)
 	for q in [[-.98, -12, -.98, -5.8], [-.98, -4.2, -.98, 0], [2.18, -12, 2.18, -6.8], [-6.98, -8, -6.98, -2], [-7, -7.88, -1.2, -7.88], [-7, -2.12, -1.2, -2.12]]:
 		_skirt(q[0], q[1], q[2], q[3])
 	D0 = door(Vector3(0, 0, 0), 0, "house", {w = .92, h = 2.04, keep = false, mat = "panel"})
@@ -132,8 +134,12 @@ func _ground() -> void:
 	# drawn curtains with the wrong light behind them
 	for q in [[Vector3(-6.95, 1.45, -5), 90, Color(.8, .55, .3)], [Vector3(3.25, 1.55, -15.4), -90, Color(.25, .4, .55)]]:
 		var c := piece(func(k):
-			for i in 22:
-				k.box(Vector3(-1.05 + i * .1, 0, sin(i * 1.9) * .03), Vector3(.11, 1.7, .04), "velvet", .012)
+			for i in 26:
+				if i in [12, 13]:
+					continue
+				var x := -1.10 + i * .088
+				k.sweep(PackedVector3Array([Vector3(x, -.9, .02), Vector3(x + sin(i * 2.3) * .012, -.2, 0), Vector3(x, .9, 0)]), [Vector2(-.05, -.02), Vector2(0, -.05 - .02 * sin(i)), Vector2(.05, -.02), Vector2(.0, .02)], Vector3.BACK, "hessian", true)
+			k.sweep(PackedVector3Array([Vector3(-1.3, .93, .03), Vector3(1.3, .93, .03)]), [Vector2(-.02, -.02), Vector2(.02, -.02), Vector2(.02, .02), Vector2(-.02, .02)], Vector3.UP, "oak", true)
 		, q[0], false)
 		c.rotation.y = deg_to_rad(q[1])
 		light(q[0] + Basis(Vector3.UP, deg_to_rad(q[1])) * Vector3(0, 0, -.35), q[2], 1.2, 2.4, {fog = 3})
@@ -210,7 +216,7 @@ func _upstairs() -> void:
 	_bulb(Vector3(0, y + 2.0, -8.6), 1.8, 7, true)
 	# Nell's room: the only thing in the place it got exactly right
 	light(Vector3(-5.9, y + 1.2, -6.7), Color(1, .72, .5), 2.0, 5, {shadow = true})
-	light(Vector3(-3.6, y + 1.9, -4.4), Color(.55, .7, 1), 1.0, 6)
+	light(Vector3(-3.6, y + 1.9, -4.4), Color(.7, .7, .95), .9, 6)
 	prop("old_bed_frame", Vector3(-6.2, y, -3.6), 0, .82)
 	K.chunk = "ff"
 	K.box(Vector3(-6.2, y + .42, -3.6), Vector3(.78, .18, 1.6), "hessian", .06)
@@ -223,6 +229,7 @@ func _upstairs() -> void:
 	for i in 14:
 		var a := i * 1.1
 		text(["*", "+", "o"][i % 3], Vector3(-6.98, y + 1.0 + fmod(i * .73, 1.3), -7.6 + i * .38), 90, .16, Color(1, .8, .4))
+	_nell(y)
 	text("COME AND SEE", Vector3(-4.2, y + 1.7, -2.12), 180, .3, Color(.7, .5, 1))
 	var mb := prop("vintage_radio_transceiver", Vector3(-5.9, y + .84, -7.45), 0, .5, {col = false})
 	S.loop3("radio_static", mb, -18, 6)
@@ -236,8 +243,53 @@ func _upstairs() -> void:
 	pick("tallow", Vector3(-1.6, y + .03, -7.6))
 	# the bathroom, where it has been waiting
 	K.box(Vector3(2.6, y + .3, -16.6), Vector3(1.2, .6, 2.2), "plaster", .08)
-	light(Vector3(0, y + 1.8, -15), Color(.5, .9, 1), 1.4, 6, {fog = 2})
+	light(Vector3(0, y + 1.8, -15), Color(.5, .9, 1), 1.4, 6, {fog = 2, shadow = true})
 	S.loop3("water_loop", self, -10, 9, Vector3(2.0, y + 1, -16))
+
+func _nell(y: float) -> void:
+	K.solid = false
+	# a rug, a den made of a blanket, paper stars, and a string of lights somebody put up for her
+	K.lathe(Vector3(-4.1, y + .004, -5.0), [Vector2(1.45, 0), Vector2(1.42, .018), Vector2(1.1, .02), Vector2(1.08, .014), Vector2(.74, .014), Vector2(.72, .02), Vector2(0, .02)], 40, "velvet")
+	K.box(Vector3(-6.2, y + .54, -3.25), Vector3(.86, .07, 1.05), "velvet", .03)
+	K.box(Vector3(-6.65, y + .28, -3.25), Vector3(.05, .5, 1.05), "velvet", .02)
+	for q in [[-2.3, .10, -4.6, 12], [-2.28, .17, -4.62, 34], [-2.33, .23, -4.58, -8], [-4.7, .05, -4.4, 40]]:
+		K.push(Transform3D(Basis(Vector3.UP, deg_to_rad(q[3])), Vector3(q[0], y + q[1], q[2])))
+		K.box(Vector3.ZERO, Vector3(.24, .055, .32), "leather", .008)
+		K.pop()
+	for i in 5:
+		K.push(Transform3D(Basis(Vector3.UP, i * .9), Vector3(-3.7 + (i % 3) * .19, y + .09 + int(i / 3) * .17, -4.3 + (i % 2) * .05)))
+		K.box(Vector3.ZERO, Vector3(.16, .16, .16), ["oak", "planks", "boards"][i % 3], .012)
+		K.pop()
+	# the den in the corner
+	var c := Vector3(-1.9, y, -6.2)
+	for s in [-1.0, 1.0]:
+		K.quad(c + Vector3(-.8, 0, s * .75), c + Vector3(.6, 0, s * .75), c + Vector3(.6, 1.25, 0), c + Vector3(-.8, 1.25, 0), "hessian")
+		K.quad(c + Vector3(.6, 0, s * .76), c + Vector3(-.8, 0, s * .76), c + Vector3(-.8, 1.26, 0), c + Vector3(.6, 1.26, 0), "hessian")
+	K.box(c + Vector3(-.1, .05, 0), Vector3(1.3, .1, .9), "velvet", .04)
+	light(c + Vector3(-.1, .5, 0), Color(1, .66, .34), 1.5, 2.6, {flick = .05})
+	K.solid = true
+	var pts := PackedVector3Array()
+	for i in 41:
+		var u := i / 40.0
+		pts.append(Vector3(-6.92, y + 2.05 - absf(sin(u * PI * 4)) * .28, lerpf(-7.7, -2.3, u)))
+	for i in 31:
+		var u := i / 30.0
+		pts.append(Vector3(lerpf(-6.9, -2.6, u), y + 2.05 - absf(sin(u * PI * 3)) * .28, -7.86))
+	for i in pts.size():
+		if i % 2 == 0:
+			var m := MeshInstance3D.new()
+			var sp := SphereMesh.new()
+			sp.radius = .018
+			sp.height = .036
+			sp.radial_segments = 8
+			sp.rings = 4
+			m.mesh = sp
+			m.material_override = M.glow([Color(1, .62, .25), Color(1, .38, .30), Color(.45, .75, 1), Color(.6, 1, .5)][int(i / 2) % 4], 5.0)
+			m.position = pts[i]
+			m.cast_shadow = 0
+			add_child(m)
+	light(Vector3(-6.3, y + 1.8, -4.4), Color(1, .66, .42), 1.3, 3.4)
+	light(Vector3(-4.6, y + 1.8, -7.3), Color(1, .66, .42), 1.1, 3.4)
 
 # ------------------------------------------------------------------ the turns of the house
 func _mood(time: float) -> void:
@@ -269,6 +321,8 @@ func _mood(time: float) -> void:
 		b.collision_layer = 1 if L < 3 else 0
 	if L >= 3:
 		set_water(wat, .07, 0.0)
+func _street_air(time := 0.0) -> void:
+	air({fog = Color(.11, .125, .16), dens = .016, amb = Color(.20, .25, .34), ambe = 1.5, wet = 1.0, corrupt = .42, far = .006, expo = 1.75, sat = .92, bg = Color(.030, .020, .030), gain = Vector3(1.0, .98, 1.02)}, time)
 func _next_loop() -> void:
 	if busy:
 		return
@@ -375,21 +429,22 @@ func _street() -> void:
 			i += 1
 	for z in [-34.0, -47.0, -60.0]:
 		for s in [-1.0, 1.0]:
-			if (int(z) + int(s)) % 3 == 0:
+			if z == -47.0 and s < 0:
 				continue
 			K.lathe(Vector3(s * 4.6, 0, z), [Vector2(.14, 0), Vector2(.10, .5), Vector2(.05, .7), Vector2(.045, 4.4), Vector2(0, 4.5)], 10, "iron")
 			K.sweep(PackedVector3Array([Vector3(s * 4.6, 4.3, z), Vector3(s * 3.9, 4.75, z), Vector3(s * 3.2, 4.7, z)]), [Vector2(-.04, -.04), Vector2(.04, -.04), Vector2(.04, .04), Vector2(-.04, .04)], Vector3.UP, "iron", true)
 			K.box(Vector3(s * 3.1, 4.64, z), Vector3(.55, .12, .24), "iron", .02)
-			spot(Vector3(s * 3.1, 4.55, z), Vector3(s * 3.0, 0, z), Color(1, .62, .26), 22, 9, 52, {fog = 5, shadow = z == -47.0, flick = .06})
+			spot(Vector3(s * 3.1, 4.55, z), Vector3(s * 3.0, 0, z), Color(1, .60, .24), 38, 11, 58, {fog = 4, shadow = z == -47.0, flick = .06})
+			light(Vector3(s * 3.1, 4.2, z), Color(1, .60, .24), 5.0, 13, {fog = 1.6})
 	# the end of the road
 	_house_front(Vector3(0, 0, -79), 0, 2.4, true)
 	K.wall(Vector3(-24, -1, -82), Vector3(-24, -1, -20), 14, 1, [], "darkrock")
 	K.wall(Vector3(24, -1, -20), Vector3(24, -1, -82), 14, 1, [], "darkrock")
 	block(Vector3(-13, 4, -20.4), Vector3(8, 10, .6))
-	rain(Vector3(0, 6, -50), Vector3(36, 13, 62), 1500, Color(.85, .55, .45, .18))
-	fogbox(Vector3(0, .5, -50), Vector3(46, 2.4, 60), .22, Color(.7, .35, .3))
-	light(Vector3(0, 13, -50), Color(.6, .16, .12), 5.0, 44, {fog = .4, far = 90.0})
-	note("ho_paper2" if false else "ho_box", Vector3(0, -5, 0), 0)
+	rain(Vector3(0, 6, -50), Vector3(36, 13, 62), 1500, Color(.75, .8, .95, .20))
+	fogbox(Vector3(0, .5, -50), Vector3(46, 2.4, 60), .10, Color(.45, .5, .6))
+	light(Vector3(0, 9, -76), Color(.9, .16, .08), 9.0, 26, {fog = 1.4, far = 90.0})
+	spot(Vector3(10, 26, -30), Vector3(-4, 0, -56), Color(.45, .58, .85), 55, 70, 40, {fog = .25, shadow = true, far = 120.0})
 	# the shed: his
 	K.chunk = "shed"
 	for q in [[Vector3(7.6, 0, -31.4), Vector3(11.4, 0, -31.4), []], [Vector3(11.4, 0, -31.4), Vector3(11.4, 0, -34.6), []], [Vector3(11.4, 0, -34.6), Vector3(7.6, 0, -34.6), []], [Vector3(7.6, 0, -34.6), Vector3(7.6, 0, -31.4), [{x = 1.6, w = 1.3, h = 2.1, arch = false}]]]:
@@ -465,6 +520,7 @@ func _outside() -> void:
 	D3.locked = true
 	ckpt("street", Vector3(0, .05, -23.5), 0.0)
 	tail = "open"
+	_street_air(1.0)
 	S.space(.4, .15)
 	S.loop("amb", "amb_hell", -9)
 	director.quiet = false
@@ -526,8 +582,8 @@ func begin(cp: String) -> void:
 	if cp == "" and not G.args.has("shot"):
 		UI.card("14 TARN ROAD", "Home")
 	if cp == "street":
-		has("outside")
 		_mood(0.0)
+		_street_air()
 		tail = "open"
 		S.space(.4, .15)
 		S.loop("amb", "amb_hell", -9)

@@ -734,7 +734,7 @@ func _arms(rd: float, h: Dictionary, fore: Vector3, lb: float, lt: Vector3, mm: 
 	_fingers("l", curl.l)
 	_fingers("r", .92)
 	M.view("arms").set_shader_parameter("veins", maxf(cc, pl.caul_v * .8) + G.dread01() * G.dread01() * .55)
-	M.view("arms").set_shader_parameter("blood", clampf(.08 + UI.lens * .7, 0, .8))
+	M.view("arms").set_shader_parameter("blood", clampf(UI.lens * .75, 0, .8))
 	var ht := hand_x("l")
 	lan.visible = lan_v > .05 and ls > .3
 	if lan.visible:

@@ -3,7 +3,7 @@ extends Node3D
 ## Base for every place in the game. A level script overrides build(), begin() and optionally live().
 var id := ""; var K: Kit; var nav_map: RID; var interacts := []; var anchors := []; var lamp_gutter := 0.0; var tail := "hall"; var is_hub := false
 var env: Environment; var we: WorldEnvironment; var waters := []; var covers := []; var trigs := []; var picks := []; var fl := []; var texts := []; var veils := []; var multi := {}; var starts := {}; var corpses := []; var doors := []; var route := []; var zones := []; var actors := {}
-var pc := 0; var tc := 0; var dc := 0; var vc := 0; var fights := {}; var fight_on = null; var tens := 0; var tens_t := 0.0; var director: Node; var ccam: Camera3D; var secrets := 0; var foundt := 0; var t := 0.0; var fade_l := []; var airs := {}; var done := false; var fathom: Enemy; var track := ""; var probes := []
+var pc := 0; var tc := 0; var dc := 0; var vc := 0; var fights := {}; var fight_on = null; var tens := 0; var tens_t := 0.0; var director: Node; var ccam: Camera3D; var secrets := 0; var foundt := 0; var t := 0.0; var fade_l := []; var airs := {}; var done := false; var fathom: Enemy; var track := ""; var probes := []; var nav_r := .4
 static var pcache := {}
 static var man := {}
 
@@ -104,7 +104,7 @@ func _nav() -> void:
 	var nm := NavigationMesh.new()
 	nm.cell_size = .2
 	nm.cell_height = .2
-	nm.agent_radius = .4
+	nm.agent_radius = nav_r
 	nm.agent_height = 1.6
 	nm.agent_max_climb = .4
 	nm.agent_max_slope = 50
@@ -1199,7 +1199,7 @@ func door(p: Vector3, ry := 0.0, kind := "castle", o := {}) -> Door:
 	doors.append(d)
 	return d
 func exit(p: Vector3, s: Vector3, cb := Callable()) -> void:
-	trig(p, s, func(): leave() if not cb.is_valid() else cb.call(), {once = false, id = "exit%d" % tc})
+	trig(p, s, leave if not cb.is_valid() else cb, {once = false, id = "exit%d" % tc})
 func leave(time := 1.6) -> void:
 	if done:
 		return
