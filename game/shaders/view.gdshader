@@ -8,6 +8,7 @@ uniform sampler2D t_emi : hint_default_black, filter_linear_mipmap;
 uniform vec3 emi_col : source_color = vec3(1.0, 0.30, 0.06);
 uniform float emi = 1.5;
 uniform float heat = 0.0;
+uniform float ndepth = 1.0;
 uniform float blood = 0.0;
 uniform float veins = 0.0;
 uniform float dissolve = 0.0;
@@ -21,5 +22,5 @@ void fragment() {
 	vec3 em = emi_col * e * emi * (0.75 + 0.25 * sin(g_time * 2.4)); em += vec3(2.5, 0.35, 0.03) * heat * heat * orm.b * smoothstep(0.2, 0.8, nz.g);
 	if (veins > 0.0) { float v = smoothstep(0.055, 0.0, abs(texture(g_noise, UV * 3.4).b - 0.5)); c = mix(c, vec3(0.02, 0.0, 0.012), v * veins); em += vec3(0.7, 0.02, 0.05) * v * veins * (0.4 + 0.6 * pow(0.5 + 0.5 * sin(g_time * 3.0), 3.0)) * 0.6; }
 	if (dissolve > 0.0) { float k = nz.r * 0.6 + nz.b * 0.4; if (k < dissolve) discard; em += vec3(4.0, 0.9, 0.2) * (1.0 - smoothstep(0.0, 0.08, k - dissolve)); }
-	ALBEDO = c; ROUGHNESS = clamp(r, 0.08, 1.0); METALLIC = orm.b * (1.0 - b); AO = orm.r; NORMAL_MAP = texture(t_nor, UV).rgb; EMISSION = em; SPECULAR = 0.5;
+	ALBEDO = c; ROUGHNESS = clamp(r, 0.08, 1.0); METALLIC = orm.b * (1.0 - b); AO = orm.r; NORMAL_MAP = texture(t_nor, UV).rgb; NORMAL_MAP_DEPTH = ndepth; EMISSION = em; SPECULAR = 0.5;
 }
