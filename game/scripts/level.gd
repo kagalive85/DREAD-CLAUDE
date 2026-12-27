@@ -713,6 +713,34 @@ func tomb(p: Vector3, ry := 0.0, m := "ashlar") -> void:
 	K.solid = true
 	K.pop()
 	covers.append(p)
+## a hand wheel on a wall. cb runs when it has been turned; the turned state is remembered under key
+func valve(p: Vector3, ry: float, key: String, label: String, cb: Callable, spin := 3.2) -> Node3D:
+	var w := piece(func(q):
+		q.push(Transform3D(Basis(Vector3.RIGHT, PI / 2), Vector3(0, 0, -.24)))
+		q.lathe(Vector3.ZERO, [Vector2(.30, 0), Vector2(.30, .03), Vector2(.09, .05), Vector2(.06, .32), Vector2(0, .32)], 12, "iron")
+		q.pop()
+		var c := PackedVector3Array()
+		for i in 25:
+			c.append(Vector3(cos(TAU * i / 24) * .42, sin(TAU * i / 24) * .42, .02))
+		var sq := [Vector2(-.028, -.028), Vector2(.028, -.028), Vector2(.028, .028), Vector2(-.028, .028)]
+		q.sweep(c, sq, Vector3.BACK, "rust", true)
+		for i in 5:
+			var a := TAU * i / 5
+			q.sweep(PackedVector3Array([Vector3.ZERO, Vector3(cos(a) * .42, sin(a) * .42, .02)]), sq, Vector3.BACK, "rust", true)
+	, p, false)
+	w.rotation.y = deg_to_rad(ry)
+	light(p + w.basis * Vector3(0, .7, .55), Color(1, .5, .22), 2.0, 4.5, {flick = .1})
+	if has(key):
+		return w
+	use(p, label, func():
+		mark(key)
+		S.at("valve", p, 2, 30)
+		create_tween().tween_property(w, "rotation:z", TAU * 2, spin).set_trans(Tween.TRANS_SINE)
+		G.player.shake(.3)
+		await G.wait(spin * .8)
+		cb.call()
+	, {r = 2.6})
+	return w
 ## remembered without a candle: for places that have none
 func ckpt(sid: String, p: Vector3, yaw: float) -> void:
 	starts[sid] = [p, yaw]
