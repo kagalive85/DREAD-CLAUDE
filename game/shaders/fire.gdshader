@@ -7,10 +7,12 @@ uniform float power = 2.4;
 uniform float speed = 1.0;
 uniform float shape = 0.0; // 0 candle, 1 bonfire
 global uniform float g_time; global uniform sampler2D g_noise : filter_linear_mipmap, repeat_enable;
+uniform float vm = 0.0; global uniform float g_vmfov;
 varying float seed;
 void vertex() {
 	vec3 o = MODEL_MATRIX[3].xyz; seed = fract(sin(dot(o.xz, vec2(12.98, 78.2)) + o.y * 3.1) * 437.5); vec3 up = vec3(0.0, 1.0, 0.0); vec3 z = normalize(vec3(CAMERA_POSITION_WORLD.x - o.x, 0.0, CAMERA_POSITION_WORLD.z - o.z)); vec3 x = cross(up, z);
 	MODELVIEW_MATRIX = VIEW_MATRIX * mat4(vec4(x * length(MODEL_MATRIX[0].xyz), 0.0), vec4(up * length(MODEL_MATRIX[1].xyz), 0.0), vec4(z, 0.0), vec4(o, 1.0));
+	if (vm > 0.5) { float asp = PROJECTION_MATRIX[1][1] / PROJECTION_MATRIX[0][0]; float f = sign(PROJECTION_MATRIX[1][1]) / tan(g_vmfov * PI / 360.0); PROJECTION_MATRIX[0][0] = f / asp; PROJECTION_MATRIX[1][1] = f; }
 }
 void fragment() {
 	vec2 u = vec2(UV.x * 2.0 - 1.0, 1.0 - UV.y); float t = g_time * speed + seed * 40.0; float n; float f;

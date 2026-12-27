@@ -515,7 +515,7 @@ func tunnel(pts: Array, m := "", fm := "", amp := .35, seg := 20, step := .8, fl
 		W.append(row)
 		F.append(fr)
 	grid(W, m, true)
-	grid(F, fm if fm else m, true)
+	grid(F, fm if fm else m, false)
 ## free-standing organic mass
 func blob(p: Vector3, r: Vector3, m := "", amp := .3, seg := 14) -> void:
 	var ns := FastNoiseLite.new()

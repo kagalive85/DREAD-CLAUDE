@@ -79,6 +79,7 @@ func air(o: Dictionary, time := 0.0) -> void:
 			create_tween().tween_property(env, p, v, time)
 		else:
 			env.set(p, v)
+	ap.call("background_color", A.get("bg", Color.BLACK))
 	ap.call("volumetric_fog_albedo", A.fog)
 	ap.call("volumetric_fog_density", A.dens)
 	ap.call("volumetric_fog_emission", A.fog * .02)
@@ -383,6 +384,21 @@ func _mm_mesh(k: String) -> Array:
 			q.size = Vector2(.07, .13)
 			q.center_offset = Vector3(0, .055, 0)
 			r = [q, M.fire("candle" if k == "flame" else "soulcandle"), Transform3D.IDENTITY]
+		"link":
+			var kl := Kit.new(Node3D.new())
+			kl.sweep(PackedVector3Array([Vector3(-.03, -.05, 0), Vector3(-.03, .05, 0), Vector3(0, .078, 0), Vector3(.03, .05, 0), Vector3(.03, -.05, 0), Vector3(0, -.078, 0), Vector3(-.03, -.05, 0)]), [Vector2(-.010, -.010), Vector2(.010, -.010), Vector2(.010, .010), Vector2(-.010, .010)], Vector3.BACK, "x", false)
+			var sl: Array = kl.surf["a|x"]
+			var al := []
+			al.resize(Mesh.ARRAY_MAX)
+			al[0] = sl[0]
+			al[1] = sl[1]
+			al[12] = sl[5]
+			var ml := ArrayMesh.new()
+			ml.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, al)
+			kl.root.free()
+			var mk := M.plain(Color(.16, .14, .13), .5).duplicate()
+			mk.metallic = .8
+			r = [ml, mk, Transform3D.IDENTITY]
 		"skull", "femur", "ribs":
 			var s: Node = load("res://assets/weapons/bones.glb").instantiate()
 			for c in s.find_children("*", "MeshInstance3D", true, false):
@@ -566,6 +582,159 @@ func npc(model: String, p: Vector3, ry := 0.0, an := "", s := 1.0) -> Dictionary
 		r.ap.play(an, .3)
 		r.ap.seek(randf() * 2)
 	return r
+
+# ------------------------------------------------------------------ dressing
+## stained glass lancet or rose set in an opening. ry = the way it faces the room
+func window(p: Vector3, ry: float, w: float, h: float, o := {}) -> void:
+	var b := Basis(Vector3.UP, deg_to_rad(ry))
+	var rose: bool = o.get("rose", false)
+	var m := MeshInstance3D.new()
+	var P := Kit.arch2(w, h - minf(w * .8, h * .5), h, 9)
+	if rose:
+		P = PackedVector2Array()
+		for i in 49:
+			P.append(Vector2(-cos(TAU * i / 48), sin(TAU * i / 48)) * w * .5 + Vector2(0, w * .5))
+		h = w
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in P.size() - 1:
+		for q in [Vector2(0, h * .5), P[i + 1], P[i]]:
+			st.set_normal(Vector3.BACK)
+			st.set_tangent(Plane(1, 0, 0, 1))
+			st.set_uv(Vector2(q.x / w + .5, q.y / h))
+			st.add_vertex(Vector3(q.x, q.y, 0))
+	if not rose:
+		for q in [Vector2(0, h * .5), P[0], P[P.size() - 1]]:
+			st.set_normal(Vector3.BACK)
+			st.set_tangent(Plane(1, 0, 0, 1))
+			st.set_uv(Vector2(q.x / w + .5, q.y / h))
+			st.add_vertex(Vector3(q.x, q.y, 0))
+	m.mesh = st.commit()
+	var col: Array = o.get("cols", [Color(.08, .20, .62), Color(.60, .07, .05), Color(.9, .55, .14)])
+	var e: float = o.get("e", 1.0)
+	var mt := ShaderMaterial.new()
+	mt.shader = M.sh("glass")
+	mt.set_shader_parameter("a", col[0])
+	mt.set_shader_parameter("b", col[1])
+	mt.set_shader_parameter("c", col[2])
+	mt.set_shader_parameter("e", e)
+	mt.set_shader_parameter("rose", 1.0 if rose else 0.0)
+	mt.set_shader_parameter("size", Vector2(w, h))
+	m.material_override = mt
+	m.cast_shadow = 0
+	add_child(m)
+	m.transform = Transform3D(b, p)
+	# stone tracery
+	var ss := K.solid
+	K.solid = false
+	K.push(Transform3D(b, p + b * Vector3(0, 0, .06)))
+	var pr := [Vector2(-.05, -.05), Vector2(.05, -.05), Vector2(.035, .07), Vector2(-.035, .07)]
+	var tm: String = o.get("trim", "ashlar")
+	if rose:
+		for i in 12:
+			var a := TAU * i / 12
+			K.sweep(PackedVector3Array([Vector3(cos(a) * w * .11, h * .5 + sin(a) * w * .11, 0), Vector3(cos(a) * w * .48, h * .5 + sin(a) * w * .48, 0)]), pr, Vector3.BACK, tm, true)
+		for r in [.11, .275, .49]:
+			var c := PackedVector3Array()
+			for i in 33:
+				c.append(Vector3(cos(TAU * i / 32) * w * r, h * .5 + sin(TAU * i / 32) * w * r, 0))
+			K.sweep(c, pr, Vector3.BACK, tm, true)
+	else:
+		var n := maxi(int(round(w / 1.1)), 1)
+		for i in range(1, n):
+			var x := -w * .5 + w * i / n
+			K.sweep(PackedVector3Array([Vector3(x, 0, 0), Vector3(x, h * .80, 0)]), pr, Vector3.BACK, tm, true)
+		for y in [h * .33, h * .62]:
+			K.sweep(PackedVector3Array([Vector3(-w * .5, y, 0), Vector3(w * .5, y, 0)]), pr, Vector3.BACK, tm, true)
+	K.pop()
+	K.solid = ss
+	if o.get("light", 0.0) > 0:
+		var c: Vector3 = p + Vector3.UP * h * .55
+		var lc: Color = o.get("lc", (col[0] as Color).lerp(col[2], .35).lightened(.25))
+		spot(c + b * Vector3(0, h * .25, -1.2), c + b * Vector3(0, -h * .8, h * 1.0), lc, o.light, o.get("range", h * 2.6), o.get("ang", rad_to_deg(atan(w * .5 / 1.0)) * .5), {fog = o.get("fog", 5.0), shadow = o.get("shadow", false), far = o.get("far", 50.0)})
+func chain(p: Vector3, l: float) -> void:
+	var n := int(l / .125)
+	for i in n:
+		inst("link", Transform3D(Basis(Vector3.UP, PI * .5 * (i % 2) + .2), p + Vector3.DOWN * (.07 + i * .125)))
+## something wrapped, hung from a chain, that used to be somebody
+func cocoon(p: Vector3, l := 1.4, s := 1.0) -> void:
+	chain(p, l)
+	var ss := K.solid
+	K.solid = false
+	K.blob(p + Vector3.DOWN * (l + .95 * s), Vector3(.30, 1.0, .27) * s, "flesh", .22, 14)
+	K.blob(p + Vector3.DOWN * (l + 1.75 * s) + Vector3(.04, 0, .06), Vector3(.17, .22, .19) * s, "bonewall", .15, 10)
+	K.solid = ss
+func pews(x: float, z0: float, z1: float, n: int, ry := 0.0, w := 3.0, broken := .25) -> void:
+	for i in n:
+		var z := lerpf(z0, z1, (i + .5) / n)
+		var bad := randf() < broken
+		K.push(Transform3D(Basis.from_euler(Vector3(0, deg_to_rad(ry) + (randf_range(-.3, .3) if bad else randf_range(-.02, .02)), 0)), Vector3(x, 0, z)))
+		K.box(Vector3(0, .44, 0), Vector3(w, .06, .40), "oak", .012)
+		K.box(Vector3(0, .80, .22), Vector3(w, .62, .05), "oak", .012)
+		K.box(Vector3(0, 1.12, .22), Vector3(w + .04, .06, .11), "oak", .015)
+		for s in [-1.0, 1.0]:
+			K.box(Vector3(s * w * .5, .52, .04), Vector3(.08, 1.04, .52), "oak", .02)
+			K.lathe(Vector3(s * w * .5, 1.04, .22), [Vector2(.05, 0), Vector2(.02, .04), Vector2(.05, .09), Vector2(.03, .15), Vector2(0, .18)], 8, "oak")
+		K.pop()
+		if i % 2 == 0:
+			covers.append(Vector3(x, 0, z))
+func rubble(p: Vector3, r := 1.4, n := 9, m := "stone2") -> void:
+	for i in n:
+		var a := randf() * TAU
+		var d := r * sqrt(randf())
+		var s := randf_range(.12, .46) * (1.25 - d / r * .6)
+		K.push(Transform3D(Basis.from_euler(Vector3(randf() * .7, randf() * TAU, randf() * .7)), p + Vector3(cos(a) * d, s * .3, sin(a) * d)))
+		K.box(Vector3.ZERO, Vector3(s * 1.4, s * .85, s), m, .04)
+		K.pop()
+func arcade(a: Vector3, b: Vector3, n: int, h: float, m := "ashlar", wm := "stone2") -> void:
+	var ops := []
+	var L := a.distance_to(b)
+	for i in n:
+		ops.append({x = L * (i + .5) / n, w = L / n - .62, h = h * .80})
+	K.wall(a, b, h, .55, ops, wm, m)
+func altar(p: Vector3, ry := 0.0, m := "ashlar", cloth := true) -> void:
+	K.push(Transform3D(Basis(Vector3.UP, deg_to_rad(ry)), p))
+	K.box(Vector3(0, .12, 0), Vector3(3.0, .24, 1.7), m, .03)
+	K.box(Vector3(0, .62, 0), Vector3(2.1, .78, .86), m, .03)
+	K.box(Vector3(0, 1.06, 0), Vector3(2.4, .12, 1.06), m, .03)
+	if cloth:
+		K.solid = false
+		K.box(Vector3(0, 1.125, 0), Vector3(.9, .015, 1.09), "velvet", .004)
+		K.box(Vector3(0, .82, .545), Vector3(.9, .62, .02), "velvet", .004)
+		K.solid = true
+	K.pop()
+func tomb(p: Vector3, ry := 0.0, m := "ashlar") -> void:
+	K.push(Transform3D(Basis(Vector3.UP, deg_to_rad(ry)), p))
+	K.box(Vector3(0, .36, 0), Vector3(1.05, .72, 2.2), m, .03)
+	K.box(Vector3(0, .80, 0), Vector3(1.22, .16, 2.4), m, .05)
+	K.solid = false
+	K.blob(Vector3(0, .95, .1), Vector3(.25, .15, .75), m, .06, 14)
+	K.blob(Vector3(0, 1.0, -.82), Vector3(.12, .13, .15), m, .04, 12)
+	K.solid = true
+	K.pop()
+	covers.append(p)
+## one of the three things hell gives him
+func power(k: String) -> void:
+	if k in G.run.powers:
+		return
+	G.run.powers.append(k)
+	var t: Array = {tether = ["THE TETHER", "The rope he hanged his guilt on. It will bring you things"], caul = ["THE CAUL", "Born with it. It drinks what is meant for you, and gives it back"], keening = ["THE KEENING", "The sound you made at the funeral. Walls remember it"]}[k]
+	S.ui("weapon_get")
+	S.play("tether" if k == "tether" else ("caul_in" if k == "caul" else "keening"), -4)
+	UI.unreal = 1.0
+	UI.banner(t[0], t[1])
+	await G.wait(1.2)
+	var n := {tether = "drag the living to you, or yourself to a red ring", caul = "stand in it. Let them shoot", keening = "stagger everything near. Cracked walls will not survive it"}
+	teach(UI.keycap(k) + "  " + n[k], func(): return G.player.cds[k] > 0, 14)
+## a line of teaching that stays until the thing has been done
+func teach(s: String, done_: Callable, tmax := 16.0) -> void:
+	UI.hint_txt = s
+	var t0 := 0.0
+	while t0 < tmax and not done_.call() and not done and UI.hint_txt == s:
+		await get_tree().create_timer(.15).timeout
+		t0 += .15
+	if UI.hint_txt == s:
+		UI.hint_txt = ""
 
 # ------------------------------------------------------------------ water
 func water(x0: float, z0: float, x1: float, z1: float, y: float, kind := "dread", o := {}) -> Dictionary:
@@ -893,10 +1062,14 @@ func _take(q: Dictionary) -> void:
 		UI.note("+%d  %s" % [q.amt, {iron = "IRON", bone = "BONE", ichor = "ICHOR", relic = "RELIQUARY", tincture = "TINCTURE", bomb = "CENSER BOMB", insight = "INSIGHT"}.get(k, k.to_upper())])
 	if q.k:
 		mark(q.k)
+	for i in picks.size():
+		if is_same(picks[i], q):
+			picks.remove_at(i)
+			break
+	if is_instance_valid(q.n):
+		q.n.queue_free()
 	if q.cb.is_valid():
 		q.cb.call()
-	q.n.queue_free()
-	picks.erase(q)
 # ammunition for what he is short of
 func drop(p: Vector3, _e) -> void:
 	if randf() > .30 * G.diff().drops:
@@ -1173,8 +1346,10 @@ func _process(d: float) -> void:
 	var E: Vector3 = G.player.eye()
 	lamp_gutter = move_toward(lamp_gutter, 0, d * .8)
 	for q in fl:
+		if not is_instance_valid(q[0]):
+			continue
 		var l: Light3D = q[0]
-		if is_instance_valid(l) and l.is_inside_tree() and l.global_position.distance_squared_to(P) < 1600:
+		if l.is_inside_tree() and l.global_position.distance_squared_to(P) < 1600:
 			var s: float = q[3]
 			var n := sin(G.t * 9.1 + s) * .5 + sin(G.t * 14.7 + s * 2.0) * .3 + sin(G.t * 27.3 + s * 3.0) * .2
 			l.light_energy = q[1] * (1.0 + n * q[2] - lamp_gutter * randf() * .6)

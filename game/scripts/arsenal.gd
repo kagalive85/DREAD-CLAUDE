@@ -10,11 +10,11 @@ var arms: Node3D; var sk: Skeleton3D; var bi := {}; var rest := {}; var lan: Nod
 var curl := {l = .5, r = .8}
 # hip, ads (gun origin in camera space); grip = right wrist in gun space; fore = left wrist in gun space; muz = muzzle
 const H := {
-	pistol = {hip = Vector3(.120, -.142, -.36), ads = Vector3(0, -.094, -.31), grip = Vector3(.020, .016, .092), fore = Vector3(-.036, -.014, .088), muz = Vector3(0, .055, -.20), one = true, sup = true},
+	pistol = {hip = Vector3(.120, -.142, -.36), ads = Vector3(0, -.094, -.31), grip = Vector3(.020, .008, .094), fore = Vector3(-.036, -.014, .088), muz = Vector3(0, .055, -.20), one = true, sup = true},
 	shotgun = {hip = Vector3(.145, -.185, -.30), ads = Vector3(0, -.140, -.24), ax = .054, grip = Vector3(.022, -.012, .300), fore = Vector3(-.028, -.035, -.150), muz = Vector3(0, .062, -.58)},
-	carbine = {hip = Vector3(.140, -.180, -.33), ads = Vector3(0, -.112, -.25), grip = Vector3(.020, -.055, .165), fore = Vector3(-.030, -.030, -.130), muz = Vector3(0, .05, -.52)},
+	carbine = {hip = Vector3(.140, -.180, -.33), ads = Vector3(0, -.156, -.27), ax = .030, grip = Vector3(.020, -.055, .165), fore = Vector3(-.030, -.030, -.130), muz = Vector3(0, .05, -.52)},
 	harpoon = {hip = Vector3(.150, -.180, -.34), ads = Vector3(0, -.108, -.26), grip = Vector3(.020, -.075, .125), fore = Vector3(-.032, -.045, -.150), muz = Vector3(0, .048, -.70)},
-	revolver = {hip = Vector3(.125, -.150, -.40), ads = Vector3(0, -.106, -.36), grip = Vector3(.020, .012, .128), fore = Vector3(-.036, -.018, .122), muz = Vector3(0, .055, -.30), one = true, sup = true},
+	revolver = {hip = Vector3(.125, -.150, -.40), ads = Vector3(0, -.120, -.36), ax = .036, grip = Vector3(.020, .008, .128), fore = Vector3(-.036, -.018, .122), muz = Vector3(0, .055, -.30), one = true, sup = true},
 	censer = {hip = Vector3(.155, -.200, -.33), ads = Vector3(0, -.150, -.26), grip = Vector3(.020, -.065, .140), fore = Vector3(-.034, -.055, -.170), muz = Vector3(0, .046, -.42)},
 	vigil = {hip = Vector3(.160, -.170, -.34), ads = Vector3(.05, -.150, -.30), grip = Vector3(.020, -.078, .130), fore = Vector3(-.026, -.080, -.200), muz = Vector3(0, .02, -.50)},
 	choir = {hip = Vector3(.150, -.205, -.36), ads = Vector3(0, -.170, -.30), grip = Vector3(.020, -.055, .125), fore = Vector3(-.060, -.030, -.140), muz = Vector3(0, .06, -.58)},
@@ -49,7 +49,9 @@ func _ready() -> void:
 	q.size = Vector2(.035, .06)
 	q.center_offset = Vector3(0, .03, 0)
 	f.mesh = q
-	f.material_override = M.fire()
+	var fm: ShaderMaterial = M.fire().duplicate()
+	fm.set_shader_parameter("vm", 1.0)
+	f.material_override = fm
 	f.position = Vector3(0, -.225, 0)
 	f.cast_shadow = 0
 	lan.add_child(f)
@@ -693,7 +695,7 @@ func _arms(rd: float, h: Dictionary, fore: Vector3, lb: float, lt: Vector3, mm: 
 		p2 = Vector3(-.28, -.62, -.08)
 	lan_v = move_toward(lan_v, 1.0 if lamp1 else 0.0, rd * 4.5)
 	var ls := smoothstep(0.0, 1.0, lan_v) * (1 - maxf(maxf(mm, bb), maxf(rr, maxf(dd, lb))))
-	var lp = Vector3(-.285 + cos(pl.bob * .5) * .010, .020 - absf(sin(pl.bob * .5)) * .012, -.56) + Vector3(-sway.x, sway.y, 0) * .4 + Vector3(.06, .10, -.10) * pl.focus - Vector3(.05, .05, 0) * ae
+	var lp = Vector3(-.330 + cos(pl.bob * .5) * .010, .020 - absf(sin(pl.bob * .5)) * .012, -.62) + Vector3(-sway.x, sway.y, 0) * .4 + Vector3(.06, .10, -.10) * pl.focus - Vector3(.05, .05, 0) * ae
 	if lan_v > .01:
 		p2 = p2.lerp(lp + Vector3(-.01, .015, .085), ls)
 		fd = fd.lerp(Vector3(.12, -.22, -1), ls)
@@ -727,7 +729,7 @@ func _arms(rd: float, h: Dictionary, fore: Vector3, lb: float, lt: Vector3, mm: 
 		fd = fd.lerp(Vector3(.1, .9, -.4), cc)
 		pd = pd.lerp(Vector3(0, .2, -1), cc)
 		cu = lerpf(cu, .28, cc)
-	_solve("l", Vector3(-.19, -.24, .10), p2, fd, pd, Vector3(-.7, -1, .25))
+	_solve("l", Vector3(-.19, -.24, .10), p2, fd, pd, Vector3(-.4, -1, .3))
 	curl.l = lerpf(curl.l, cu, 1 - exp(-14 * rd))
 	_fingers("l", curl.l)
 	_fingers("r", .92)
@@ -789,6 +791,8 @@ func _solve(s: String, sh: Vector3, tgt: Vector3, fdir: Vector3, palm: Vector3, 
 	var p0 := Vector3(0, 0, -1)
 	var F0 := fr(l.origin - u.origin, p0)
 	var F1 := fr(E - S0, y)
+	# the collar would stretch when the arm reaches past its length: tuck it into the shoulder
+	sk.set_bone_global_pose(bi["clavicle_" + s], Transform3D(rest["clavicle_" + s].basis.scaled(Vector3.ONE * .05), S0))
 	sk.set_bone_global_pose(bi["upperarm_" + s], Transform3D(F1 * F0.inverse() * u.basis, S0))
 	var G0 := fr(h.origin - l.origin, p0)
 	var G1 := fr(T0 - E, y)
@@ -826,5 +830,5 @@ func _fingers(s: String, c: float) -> void:
 		var n := "thumb_0%d_%s" % [i, s]
 		if bi.has(n):
 			var R: Transform3D = sk.get_bone_rest(bi[n])
-			var la: Vector3 = (rest[n].basis.inverse() * (ax * .6 + Vector3.UP * (-.6 if s == "l" else .6))).normalized()
-			sk.set_bone_pose_rotation(bi[n], R.basis.get_rotation_quaternion() * Quaternion(la, [0, .25, .35, .45][i] * c))
+			var la: Vector3 = (rest[n].basis.inverse() * (ax * .35 + Vector3.UP * (.95 if s == "l" else -.95))).normalized()
+			sk.set_bone_pose_rotation(bi[n], R.basis.get_rotation_quaternion() * Quaternion(la, [0, .55, .35, .45][i] * c))

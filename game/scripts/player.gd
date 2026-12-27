@@ -530,11 +530,12 @@ func _use(_rd: float) -> void:
 		if a > best:
 			best = a
 			use_target = i
-	UI.prompt("" if use_target.is_empty() else UI.keycap("use") + "  " + (use_target.text.call() if use_target.text is Callable else use_target.text))
+	UI.prompt(UI.hint_txt if use_target.is_empty() else UI.keycap("use") + "  " + (use_target.text.call() if use_target.text is Callable else use_target.text))
 func use() -> void:
 	if use_target.is_empty():
 		return
 	var i := use_target
+	use_target = {}
 	if i.get("once", true):
 		i.on = false
 	arsenal.reach()

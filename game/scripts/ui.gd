@@ -161,6 +161,7 @@ func bark(who: String, text: String, dur := 1.5) -> void:
 	if G.settings.subs:
 		bark_l.text = "[center][color=#a59a8c][i]%s[/i][/color][/center]" % text
 		bark_t = dur + .4
+var hint_txt := ""
 func prompt(s: String) -> void:
 	if s != prompt_txt:
 		prompt_txt = s

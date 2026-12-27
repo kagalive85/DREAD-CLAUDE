@@ -19,7 +19,7 @@ const P := {
 	basalt = ["volcanic_herringbone_01", .4, {}], volcanic = ["volcanic_rock_tiles", .4, {}], burnt = ["burned_ground_01", .35, {}], ember = ["burned_ground_01", .35, {glow = 1.5}], marble = ["marble_cliff_05", .3, {tint = Color(.42, .39, .38)}], blackmarble = ["slab_tiles", .4, {rmul = .5}], cinder = ["dark_rock", .3, {glow = .55}],
 	rust = ["rusty_metal_04", .6, {metal = 1.0}], plate = ["metal_plate_02", .6, {metal = 1.0}], rust2 = ["rusty_metal_05", .6, {metal = 1.0}], plate2 = ["metal_plate", .6, {metal = 1.0}], shutter = ["rusted_shutter", .6, {metal = 1.0}],
 	oak = ["medieval_wood", .6, {}], planks = ["dark_wooden_planks", .55, {}], leather = ["brown_leather", .8, {}], velvet = ["velour_velvet", .9, {tint = Color(.42, .06, .05)}], hessian = ["hessian_230", .9, {}],
-	bonewall = ["bonewall", .5, {}], flesh = ["stone_brick_wall_001", .45, {corrupt = 1.25}], biomech = ["biomech", .45, {metal = 1.0}], ash = ["burned_ground_01", .22, {tint = Color(.9, .86, .82), rmul = 1.1}], iron = ["metal_plate", .8, {metal = 1.0, tint = Color(.28, .27, .27)}], gold = ["rusty_metal_05", .7, {metal = 1.0, tint = Color(1.5, 1.05, .5), rmul = .55}],
+	bonewall = ["bonewall", .5, {}], flesh = ["stone_brick_wall_001", .45, {corrupt = 1.25}], biomech = ["biomech", .45, {metal = 1.0}], ash = ["burned_ground_01", .22, {tint = Color(.9, .86, .82), rmul = 1.1}], iron = ["metal_plate", .8, {metal = 1.0, tint = Color(.28, .27, .27)}], gold = ["metal_plate", .8, {metal = 1.0, tint = Color(.98, .64, .26)}],
 }
 func arch(n: String) -> ShaderMaterial:
 	if c.has(n):

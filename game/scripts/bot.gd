@@ -81,9 +81,8 @@ func _physics_process(d: float) -> void:
 		face(p, d, 20)
 		if not pl.use_target.is_empty():
 			pl.use()
-			wait += d
-			if wait > .4:
-				_nxt()
+			_nxt()
+			return
 		wait += d
 		if wait > 4:
 			print("  bot: nothing to use at ", p)

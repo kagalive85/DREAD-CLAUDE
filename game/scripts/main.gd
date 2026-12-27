@@ -88,6 +88,7 @@ func _clear() -> void:
 	UI.boss("", 0)
 	UI.bars(false)
 	UI.objective("")
+	UI.hint_txt = ""
 	UI.show_hud(false)
 	G.player = null
 	G.level = null
@@ -116,6 +117,8 @@ func load_step() -> void:
 	UI.show_hud(true)
 	busy = false
 	G.level.begin(G.run.cp)
+	if G.args.has("path"):
+		_pathdbg()
 func _make(path: String, id: String) -> void:
 	var t0 := Time.get_ticks_msec()
 	var lv: Node3D = load(path).new()
@@ -254,3 +257,18 @@ func _unhandled_input(e: InputEvent) -> void:
 func _notification(w: int) -> void:
 	if w == NOTIFICATION_APPLICATION_FOCUS_OUT and G.level and G.player and not G.bot and not UI.is_open() and not G.player.dead and not G.args.has("shot") and not G.cinematic:
 		UI.pause_menu()
+
+## path=x,y,z;x,y,z;...  prints walkability between points   (development)
+func _pathdbg() -> void:
+	for i in 12:
+		await get_tree().physics_frame
+	var v := []
+	for q in String(G.args.path).split(";"):
+		var f := q.split_floats(",")
+		v.append(Vector3(f[0], f[1], f[2]))
+	for i in v.size() - 1:
+		var p := NavigationServer3D.map_get_path(G.level.nav_map, v[i], v[i + 1], true)
+		var r := G.ray(v[i] + Vector3.UP, v[i + 1] + Vector3.UP, 1)
+		var e: float = p[p.size() - 1].distance_to(v[i + 1]) if p.size() else 999.0
+		print("PATH %s > %s : %s end %s off %.1f | ray %s | floor %s" % [v[i], v[i + 1], "OK" if e < 1.2 else "BROKEN", p[p.size() - 1].snapped(Vector3.ONE * .1) if p.size() else null, e, r.position.snapped(Vector3.ONE * .1) if r else "clear", G.level._down(v[i + 1]).snapped(Vector3.ONE * .01)])
+	get_tree().quit()
