@@ -1396,7 +1396,7 @@ func spawn(k: String, p: Vector3, o := {}) -> Enemy:
 			S.at("spawn_mist", p, 2, 40)
 			if e.mesh:
 				e.mesh.set_instance_shader_parameter("dissolve", 1.0)
-				create_tween().tween_method(func(v): if is_instance_valid(e): e.mesh.set_instance_shader_parameter("dissolve", v), 1.0, 0.0, 1.1)
+				e.create_tween().tween_method(func(v): if is_instance_valid(e): e.mesh.set_instance_shader_parameter("dissolve", v), 1.0, 0.0, 1.1)
 		"water":
 			Fx.burst("splash", p + Vector3.UP * .4, Vector3.UP, 1, 2)
 			S.at("surface", p, 2, 40)
@@ -1421,6 +1421,8 @@ func _fights(d: float) -> void:
 	for k in fights.keys():
 		var f: Dictionary = fights[k]
 		f.alive = f.alive.filter(func(e): return is_instance_valid(e) and not e.dead)
+		for e in f.alive:
+			_stray(e, d)
 		f.wait -= d
 		if f.wait > 0:
 			continue
@@ -1454,6 +1456,42 @@ func _fights(d: float) -> void:
 					f.o.done.call()
 				if randf() < .35:
 					S.say("cb%d" % randi_range(2, 3))
+## nothing in a sealed fight may sulk out of reach: if it has not seen him for a while, it comes to him
+func _stray(e: Enemy, d: float) -> void:
+	if e.boss or e.dormant or e.def.get("ai", "") == "lurk" or e.alert < 1:
+		return
+	var P: Vector3 = G.player.global_position
+	var u: float = e.get_meta("unseen", 0.0) + d
+	if e.seen or e.global_position.distance_to(P) < 5:
+		u = 0
+	e.set_meta("unseen", u)
+	if u < 16:
+		return
+	e.set_meta("unseen", 6.0)
+	var fly: bool = e.def.has("fly")
+	for i in 10:
+		var a := randf() * TAU
+		var q := P + Vector3(cos(a), 0, sin(a)) * randf_range(7, 13)
+		if fly:
+			q.y += 3.0
+			if not G.ray(G.player.eye(), q, 1).is_empty():
+				continue
+		else:
+			q = navp(q)
+			if absf(q.y - P.y) > 3 or q.distance_to(P) < 5.5 or not G.ray(q + Vector3.UP * .5, q + Vector3.UP * 1.9, 1).is_empty():
+				continue
+			var pt := NavigationServer3D.map_get_path(nav_map, q, P, true)
+			if pt.is_empty() or pt[-1].distance_to(navp(P)) > 1.2:
+				continue
+			if i < 7 and G.sees(G.player.eye(), q + Vector3.UP * 1.4) and G.player.fwd().dot((q - P).normalized()) > .3:
+				continue
+		Fx.burst("mist", e.center(), Vector3.UP, 1.2, 1.4)
+		e.global_position = q + Vector3.UP * .05
+		e.velocity = Vector3.ZERO
+		e.repath = 0
+		e.wake(P)
+		Fx.burst("mist", e.center(), Vector3.UP, 1.4, 1.6)
+		return
 func shout(src: Enemy, r: float, _k := "") -> void:
 	for e in get_tree().get_nodes_in_group("enemy"):
 		if e != src and e.alert < 1 and not e.sleeping and e.global_position.distance_to(src.global_position) < r:

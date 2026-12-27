@@ -33,7 +33,10 @@ func _devkit(s: int) -> void:
 		return
 	G.run.lantern = true
 	G.run.hush = true
-	for w in ["pistol", "shotgun", "carbine", "harpoon", "revolver", "censer", "vigil", "choir"].slice(0, clampi(stage + 1, 1, 8)):
+	var ws := ["pistol", "shotgun", "carbine", "harpoon", "revolver", "censer", "vigil", "choir"].slice(0, clampi(stage + 1, 1, 8))
+	if G.args.has("w") and not G.args.w in ws:
+		ws.append(G.args.w)
+	for w in ws:
 		G.run.weapons.append(w)
 		G.run.clip[w] = int(Data.W[w].mag)
 		G.run.ammo[w] = G.ammo_max(w)
@@ -243,6 +246,17 @@ func _shots() -> void:
 		var c: PackedFloat64Array = vs[mini(k, vs.size() - 1)].split_floats(",")
 		G.player.place(Vector3(c[0], c[1], c[2]), c[3])
 		G.player.pitch = deg_to_rad(c[4]) if c.size() > 4 else 0.0
+	# ui=CRAFT;pause;settings : one page per shot
+	if G.args.has("ui") and not busy:
+		var us: PackedStringArray = String(G.args.ui).split(";")
+		for i in mini(a.size(), us.size()):
+			if shot_n == (int(a[i - 1]) + 1 if i > 0 else int(a[0]) - 12):
+				match us[i]:
+					"pause": UI.pause_menu()
+					"settings": UI.settings_menu("main")
+					"credits": UI.credits_menu()
+					"main": pass
+					_: UI.kit(us[i])
 	for i in a.size():
 		if int(a[i]) == shot_n:
 			var im := get_viewport().get_texture().get_image()

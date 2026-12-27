@@ -28,7 +28,7 @@ class Boss extends Enemy:
 	var said_t := 0.0
 	const BD := {
 		abbot = {hp = 1750, walk = 1.5, run = 2.9, dmg = 40, reach = 3.4, h = 2.0, r = .8, ai = "boss", idle = "tired-hunched", awalk = ["walk-large"], arun = "walk-large", atk = ["attack-ground-pound"], cdw = 2, snd = "abbot", girth = 2.0, wspd = 1.25, rspd = 1.5, scale = 1.62, heavy = true},
-		raft = {hp = 2100, walk = 0, run = 0, dmg = 34, reach = 6.5, h = 4.6, r = 1.25, ai = "boss", snd = "raft", girth = 1, scale = 1.25, heavy = true},
+		raft = {hp = 1800, walk = 0, run = 0, dmg = 34, reach = 6.5, h = 4.6, r = 1.25, ai = "boss", snd = "raft", girth = 1, scale = 1.25, heavy = true},
 		cantor = {hp = 1900, walk = 4, run = 7, dmg = 24, reach = 2.6, h = 2.1, r = .7, ai = "boss", idle = "levitate-idle", awalk = ["levitate-idle"], arun = "flying-forward", atk = ["spell-simple-shoot"], cdw = 2, snd = "cantor", girth = 1.15, wspd = 3, rspd = 9, scale = 1.9, fly = 3.2, bloodless = true, heavy = true},
 		organist = {hp = 2300, walk = 1.6, run = 3, dmg = 30, reach = 3.2, h = 2.2, r = .7, ai = "boss", idle = "levitate-idle", awalk = ["walk-large"], arun = "walk-large", atk = ["two-handed-overhead-slam"], cdw = 2, snd = "organist", girth = 1.1, wspd = 1.3, rspd = 1.5, scale = 1.6, heavy = true},
 		answerer = {hp = 3400, walk = 2.0, run = 4.2, dmg = 38, reach = 3.6, h = 2.3, r = .8, ai = "boss", idle = "angry", awalk = ["walk"], arun = "walk-large", atk = ["two-handed-horizontal-swing"], cdw = 2, snd = "answerer", girth = 1.15, wspd = 1.35, rspd = 1.6, scale = 2.0, heavy = true, bloodless = true}}
@@ -676,7 +676,7 @@ class Organist extends Boss:
 				turn(pl_v(), d, 6)
 				if fmod(st, .28) < d and st > .5 and st < 2.4 + phase * .5:
 					var a := head_pos() + Vector3(randf_range(-1.4, 1.4), randf_range(.6, 1.6), 0).rotated(Vector3.UP, rig.global_rotation.y)
-					Proj.spawn("soulf", a, (G.player.center() + G.player.velocity * .3 - a).normalized() * 15.0, {dmg = def.dmg * .7, own = self})
+					Proj.spawn("soulf", a, (G.player.center() + G.player.velocity * .3 - a).normalized() * 14.0, {dmg = def.dmg * .4, own = self})
 					S.at("organ_note", a, 2, 90, .3)
 				if st > 3.2 + phase * .5:
 					state = "chase"
@@ -903,7 +903,7 @@ class Answerer extends Boss:
 					var gap := randi() % 7
 					for i in 9:
 						if i != gap:
-							Proj.spawn("fire", a, (G.player.center() - a).normalized().rotated(Vector3.UP, (i - 4) * .16) * 11.5, {dmg = def.dmg * .55, own = self})
+							Proj.spawn("fire", a, (G.player.center() - a).normalized().rotated(Vector3.UP, (i - 4) * .16) * 11.5, {dmg = def.dmg * .42, own = self})
 							S.at("seraph_shoot", a, 5, 90)
 				if st > 3.6 + phase * .6:
 					state = "chase"

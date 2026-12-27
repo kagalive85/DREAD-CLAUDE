@@ -509,7 +509,7 @@ func _done() -> void:
 	S.at("knock", LD + Vector3(0, .5, 0), -8, 30, .01)
 	await G.wait(3.2 if not G.bot else .2)
 	S.music("end", 0, 5.0)
-	var rope := piece(func(k): k.solid = false; k.sweep(PackedVector3Array([Vector3(.14, .02, -1.6), Vector3(.12, .02, -.5), Vector3(.18, .02, 0), Vector3(.02, .02, .35), Vector3(.24, .02, .62), Vector3(.08, .03, .84)]), [Vector2(-.016, -.016), Vector2(.016, -.016), Vector2(.016, .016), Vector2(-.016, .016)], Vector3.UP, "hessian", true), LD + Vector3(0, 0, -1.3), false)
+	var rope := piece(func(k): k.solid = false; k.sweep(PackedVector3Array([Vector3(.14, .02, -1.6), Vector3(.12, .02, -.5), Vector3(.18, .02, 0), Vector3(.02, .02, .35), Vector3(.24, .02, .62), Vector3(.08, .03, .84)]), [Vector2(-.026, -.026), Vector2(.026, -.026), Vector2(.026, .026), Vector2(-.026, .026)], Vector3.UP, "hessian", true), LD + Vector3(0, 0, -1.3), false)
 	S.at("rope_drag", LD, 2, 20)
 	create_tween().tween_property(rope, "position:z", LD.z, 3.4).set_trans(Tween.TRANS_SINE)
 	me.ap.play("idle-hurt", .9)

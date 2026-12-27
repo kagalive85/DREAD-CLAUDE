@@ -128,6 +128,9 @@ func _physics_process(d: float) -> void:
 	var b := Basis(Vector3.UP, yaw)
 	var wish := b * Vector3(iv.x, 0, iv.y)
 	_water(d)
+	if _climb(wish, pd):
+		cur_p = global_position
+		return
 	if swim:
 		_swim(wish, iv, pd)
 		cur_p = global_position
@@ -216,6 +219,47 @@ func _step_up(w: Vector3, d: float) -> void:
 		var h := .42 - c.get_travel().length()
 		if h > .03 and c.get_normal().y > .7:
 			global_position.y += minf(h + .02, .13)
+## out of the water: press against any ledge within reach and he hauls himself up onto it
+var cl_a := Vector3.ZERO; var cl_b := Vector3.ZERO; var cl_t := -1.0
+func _climb(w: Vector3, d: float) -> bool:
+	if cl_t >= 0:
+		cl_t += d / .62
+		var u := clampf(cl_t, 0, 1)
+		global_position = Vector3(lerpf(cl_a.x, cl_b.x, smoothstep(.35, 1.0, u)), lerpf(cl_a.y, cl_b.y, smoothstep(0, .72, u)), lerpf(cl_a.z, cl_b.z, smoothstep(.35, 1.0, u)))
+		velocity = Vector3.ZERO
+		speeds = 0
+		if cl_t >= 1:
+			cl_t = -1
+			swim = false
+		return true
+	if not (swim or wading > .3) or w.length_squared() < .1:
+		return false
+	var f := w.normalized()
+	if not test_move(global_transform, f * .16):
+		return false
+	for r in [.5, .8]:
+		var p := global_position + f * float(r)
+		var h: Dictionary = G.ray(p + Vector3.UP * 2.6, p + Vector3.UP * .44, 1)
+		if h.is_empty() or h.normal.y < .7:
+			continue
+		var g := Transform3D(global_basis, h.position + Vector3.UP * .05)
+		if test_move(g, Vector3.ZERO):
+			crouch = 1.0
+			cap.height = 1.02
+			shape.position.y = .51
+			if test_move(g, Vector3.ZERO):
+				continue
+		if not G.ray(global_position + Vector3.UP * .5, Vector3(global_position.x, h.position.y + .9, global_position.z), 1).is_empty():
+			continue
+		cl_a = global_position
+		cl_b = h.position + Vector3.UP * .03
+		cl_t = 0
+		S.play("surface", -6)
+		S.at("step_water", global_position, 0, 20)
+		G.level.ripple(global_position, 1.2)
+		shake(.08)
+		return true
+	return false
 func _blocked_above() -> bool:
 	return not G.ray(global_position + Vector3.UP * .9, global_position + Vector3.UP * 1.85, 1).is_empty()
 func footstep() -> void:
@@ -435,6 +479,8 @@ func hurt(a: float, from: Vector3, raw := false) -> void:
 		a *= .12
 	G.run.hp -= a
 	regen_t = 0
+	if G.bot and G.args.has("bal"):
+		G.bot_hurt(a, from)
 	if not raw or a > 3:
 		UI.hurt = clampf(UI.hurt + a / 38.0, 0, 1)
 		shake(clampf(a / 45.0, .12, .7))

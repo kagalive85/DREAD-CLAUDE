@@ -80,7 +80,7 @@ func build() -> void:
 func _water(late: bool) -> void:
 	if s >= 7:
 		water(-9.2, -9.2, 9.2, 9.2, .035 if s < 9 else .07, "dread", {safe = true})
-	if late:
+	if lost:
 		fogbox(Vector3(0, .5, 0), Vector3(19, 1.4, 19), .7, Color(.35, .4, .5))
 func _library(late: bool) -> void:
 	room({x = -14.5, z = 0, w = 10, d = 9, h = 5.2, wall = "plaster2", floor = "boards", cm = "stone2", skip = "e", bays = [2, 2], chunk = "lib"})
@@ -172,6 +172,17 @@ func _forge(late: bool) -> void:
 	if s >= 5:
 		for q in [[Vector3(11.4, 0, -3.8), "iron", 14], [Vector3(11.9, 0, -4.0), "bone", 12], [Vector3(12.6, .42, 4.3), "ichor", 12]]:
 			pick(q[1], q[0], q[2])
+	# anything he walked past, somebody else did not
+	var lost := 0
+	for q in [[3, "carbine", 68], [5, "harpoon", 6], [7, "revolver", 18], [9, "vigil", 100], [11, "choir", 90]]:
+		if s >= q[0] and not q[1] in G.run.weapons:
+			var wn: String = q[1]
+			var wa: int = q[2]
+			pick("gun:" + wn, Vector3(12.6 + lost * .9, 1.0, -3.7), 1, {cb = func(): G.give_ammo(wn, wa); S.say("md11")})
+			lost += 1
+	if lost:
+		K.box(Vector3(13.6, .42, -3.7), Vector3(4.6, .84, .6), "oak", .03)
+		text("YOU DROPPED THESE", Vector3(13.6, 1.45, -4.55), 0, .2)
 	var stock := Vector3(12.0, .03, 2.8)
 	for i in G.run.weapons.size():
 		pick(G.run.weapons[i], stock + Vector3((i % 4) * .5, 0, (i / 4) * .5 - .4), maxi(int(Data.W[G.run.weapons[i]].mag), 4))

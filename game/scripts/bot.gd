@@ -3,7 +3,7 @@ extends Node
 var move := Vector2.ZERO; var keys := {}; var pl: CharacterBody3D; var ri := 0; var path := PackedVector3Array(); var pi := 0; var rp := 0.0; var stuck := 0.0; var lp := Vector3.ZERO; var t := 0.0; var wait := 0.0; var log_t := 0.0; var total := 0.0; var tgt: Enemy; var tk := 0.0; var fails := 0; var bd := 34.0
 func _ready() -> void:
 	pl = get_parent()
-	pl.god = G.args.has("god") or not G.args.has("mortal")
+	pl.god = G.args.has("god") or not (G.args.has("mortal") or G.args.has("bal"))
 	process_mode = Node.PROCESS_MODE_PAUSABLE
 	Engine.time_scale = 1.0
 func held(a: String) -> bool:
@@ -31,9 +31,11 @@ func _physics_process(d: float) -> void:
 	keys.fire = false
 	keys.lantern = false
 	keys.use = true
+	keys.jump = pl.swim and (pl.under > .4 or pl.air < .5)
 	if G.cinematic or pl.locked:
 		return
-	G.run.hp = maxf(G.run.hp, 60)
+	if not G.args.has("bal"):
+		G.run.hp = maxf(G.run.hp, 60)
 	G.run.tallow = 100
 	for w in G.run.weapons:
 		G.run.ammo[w] = maxi(int(G.run.ammo.get(w, 0)), int(Data.W[w].mag) * 2)
@@ -61,7 +63,7 @@ func _physics_process(d: float) -> void:
 			pl.arsenal.start_reload()
 		if bd < 5:
 			move = Vector2(sin(t) * .6, 1)
-		if G.level.fights.size() or bd < 12:
+		if (G.level.fights.size() or bd < 12) and pl.under < .4:
 			return
 	log_t += d
 	if log_t > 12:

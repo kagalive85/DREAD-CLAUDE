@@ -49,6 +49,21 @@ func _process(d: float) -> void:
 func new_run(diff := 1) -> void:
 	run = {diff = diff, step = 0, cp = "", hp = 100.0, dread = 0.0, tallow = 100.0, iron = 12, bone = 6, ichor = 4, relic = 0, insight = 0, tincture = 1, bomb = 0, weapons = [], cur = "", forged = [], ammo = {}, clip = {}, powers = [], research = [], kills = {}, study = {}, lore = [], toys = [], time = 0.0, deaths = 0, flags = {}, hush = false, lantern = false, notoday = true}
 
+## balance runs: who hurts, and where a player would have died
+var bh := {}
+func bot_hurt(a: float, from: Vector3) -> void:
+	var k := "hazard"
+	var b := 3.2
+	for e in get_tree().get_nodes_in_group("enemy"):
+		var L: float = e.center().distance_to(from)
+		if L < b:
+			b = L
+			k = e.kind
+	bh[k] = bh.get(k, 0.0) + a
+	if run.hp <= 0:
+		print("  WOULD DIE t=%d by %s at %v  %s" % [int(level.t), k, player.global_position.round(), str(bh).replace(".000000", "")])
+		run.hp = max_hp()
+		bh.deaths = bh.get("deaths", 0) + 1
 func diff() -> Dictionary:
 	return DIFFS[clampi(run.diff, 0, 3)]
 func has(node: String) -> bool:
@@ -185,16 +200,17 @@ func _inputs() -> void:
 		var e := InputEventKey.new()
 		e.physical_keycode = K[a]
 		InputMap.action_add_event(a, e)
-	var MB := {fire = MOUSE_BUTTON_LEFT, aim = MOUSE_BUTTON_RIGHT, alt = MOUSE_BUTTON_MIDDLE, wnext = MOUSE_BUTTON_WHEEL_DOWN, wprev = MOUSE_BUTTON_WHEEL_UP, focus = MOUSE_BUTTON_XBUTTON1}
+	var MB := {fire = MOUSE_BUTTON_LEFT, aim = MOUSE_BUTTON_RIGHT, alt = MOUSE_BUTTON_MIDDLE, wnext = MOUSE_BUTTON_WHEEL_DOWN, wprev = MOUSE_BUTTON_WHEEL_UP, lantern = MOUSE_BUTTON_XBUTTON1}
 	for a in MB:
-		InputMap.add_action(a, .3)
+		if not InputMap.has_action(a):
+			InputMap.add_action(a, .3)
 		var e := InputEventMouseButton.new()
 		e.button_index = MB[a]
 		InputMap.action_add_event(a, e)
 	var e2 := InputEventKey.new()
 	e2.physical_keycode = KEY_B
 	InputMap.action_add_event("alt", e2)
-	var JB := {jump = JOY_BUTTON_A, crouch = JOY_BUTTON_B, reload = JOY_BUTTON_X, use = JOY_BUTTON_X, wnext = JOY_BUTTON_Y, hush = JOY_BUTTON_LEFT_SHOULDER, bomb = JOY_BUTTON_RIGHT_SHOULDER, sprint = JOY_BUTTON_LEFT_STICK, melee = JOY_BUTTON_RIGHT_STICK, lantern = JOY_BUTTON_DPAD_UP, heal = JOY_BUTTON_DPAD_DOWN, tether = JOY_BUTTON_DPAD_LEFT, keening = JOY_BUTTON_DPAD_RIGHT, kit = JOY_BUTTON_BACK, pause = JOY_BUTTON_START}
+	var JB := {jump = JOY_BUTTON_A, crouch = JOY_BUTTON_B, reload = JOY_BUTTON_X, use = JOY_BUTTON_X, wnext = JOY_BUTTON_Y, hush = JOY_BUTTON_LEFT_SHOULDER, sprint = JOY_BUTTON_LEFT_STICK, melee = JOY_BUTTON_RIGHT_STICK, lantern = JOY_BUTTON_DPAD_UP, heal = JOY_BUTTON_DPAD_DOWN, keening = JOY_BUTTON_DPAD_RIGHT, kit = JOY_BUTTON_BACK, pause = JOY_BUTTON_START}
 	for a in JB:
 		var e := InputEventJoypadButton.new()
 		e.button_index = JB[a]
@@ -244,3 +260,30 @@ func wait(s: float) -> Signal:
 	return get_tree().create_timer(s, false).timeout
 func quality() -> int:
 	return int(settings.quality)
+
+# ------------------------------------------------------------------ controller: two buttons with a tap and a hold
+const HOLD := {JOY_BUTTON_RIGHT_SHOULDER: ["bomb", "alt"], JOY_BUTTON_DPAD_LEFT: ["tether", "caul"]}
+var jb := {}
+func _act(a: String, on: bool) -> void:
+	var e := InputEventAction.new()
+	e.action = a
+	e.pressed = on
+	Input.parse_input_event(e)
+func _input(e: InputEvent) -> void:
+	if e is InputEventJoypadButton and HOLD.has(e.button_index):
+		var q: Array = HOLD[e.button_index]
+		if e.pressed:
+			jb[e.button_index] = 0.0
+			await get_tree().create_timer(.24, true, false, true).timeout
+			if jb.get(e.button_index, -1.0) == 0.0:
+				jb[e.button_index] = 1.0
+				_act(q[1], true)
+		elif jb.has(e.button_index):
+			var held: bool = jb[e.button_index] == 1.0
+			jb.erase(e.button_index)
+			if held:
+				_act(q[1], false)
+			else:
+				_act(q[0], true)
+				await get_tree().process_frame
+				_act(q[0], false)

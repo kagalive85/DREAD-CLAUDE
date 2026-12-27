@@ -1,7 +1,7 @@
 extends Level
 ## The Drowned Abbey. He learns to walk, to look, to shoot, and that something is walking after him.
 var wsea := {}; var garth := {}; var crypt := {}; var fa: Node3D; var barred: Door; var last: Door; var nave_l := []; var lamp_n: Node3D; var bag_i := {}; var riser: Enemy; var dry := false; var low: Door
-const SEA := {fog = Color(.05, .19, .20), dens = .022, amb = Color(.12, .36, .38), ambe = 3.4, wet = .5, corrupt = 0.0, far = .020, expo = 2.0, bg = Color(.030, .125, .130), gain = Vector3(.86, 1.04, 1.08), fogl = .7}
+const SEA := {fog = Color(.05, .19, .20), dens = .022, amb = Color(.12, .36, .38), ambe = 3.8, wet = .5, corrupt = 0.0, far = .017, expo = 2.5, bg = Color(.030, .125, .130), gain = Vector3(.86, 1.04, 1.08), fogl = .7}
 const NAVE := {bg = Color.BLACK, fog = Color(.075, .085, .095), dens = .026, amb = Color(.12, .15, .19), ambe = .95, wet = .36, corrupt = 0.0, far = .008, expo = 1.6, gain = Vector3.ONE, fogl = .5}
 func build() -> void:
 	air(SEA if G.run.cp == "" else NAVE)
@@ -14,7 +14,7 @@ func build() -> void:
 	_cloister()
 	_chapter()
 	_crypt()
-	route = [Vector3(-5.2, 3.0, 28), Vector3(-5.2, 2.9, 25.4), Vector3(-5.2, 2.6, 22.2), Vector3(-5.2, 1, 19), [Vector3(-7.9, 1.5, 17), "use"], Vector3(0, .1, 8), Vector3(0, .1, -10), [Vector3(-.5, 1.5, -18.6), "use"], func(): return fights.is_empty() and has("f_nave"),
+	route = [Vector3(-5.2, 3.0, 28), Vector3(-5.2, 2.9, 25.4), Vector3(-5.2, 2.6, 22.2), Vector3(-5.2, 1, 19), [Vector3(-7.9, 1.5, 17), "use"], Vector3(0, .1, 8), Vector3(0, .1, -10), [Vector3(-.1, 1.7, -18.9), "use"], func(): return fights.is_empty() and has("f_nave"),
 		Vector3(8, 0, -11), Vector3(12, 0, -11), Vector3(17, 0, -11), Vector3(17, 0, 1), Vector3(29, 0, 1), Vector3(29, 0, 7), Vector3(29, 0, 1), Vector3(41, 0, 1), Vector3(41, 0, -23), Vector3(29, 0, -23), Vector3(29, 0, -29), [Vector3(29, 1.3, -36.4), "use"], func(): return has("f_chap"),
 		Vector3(29, 0, -23), Vector3(41, 0, -23), Vector3(41, 0, -11), Vector3(44, 0, -11), Vector3(56, -5, -11), Vector3(63, -5, -4), Vector3(63, -5, -22), Vector3(62, -7, -34), Vector3(60, -9, -46), [Vector3(60, -8, -53.6), "use"]]
 
@@ -512,14 +512,14 @@ func begin(cp: String) -> void:
 		return
 	S.loop("amb", "amb_deep", -5)
 	S.music("menu", 0)
-	if G.bot or G.args.has("shot"):
+	if G.bot or (G.args.has("shot") and not G.args.has("intro")):
 		return
 	cine(true)
 	S.loop("rad", "radio_static", -20)
 	S.say(["in1", "in2", "in3", "in4", "in5", "in6", "in7"], {gap = 1.0})
 	await shot(Vector3(-16, 11.6, 66), Vector3(0, 9, 24), Vector3(-6, 9.5, 58), Vector3(0, 7, 24), 17.0, 58)
 	if vq_left() > 2:
-		await shot(Vector3(12, 1.0, 46), Vector3(17, 5, 60), Vector3(4, 2.4, 40), Vector3(-1, 5, 24), 14.0, 50)
+		await shot(Vector3(13, 1.3, 44), Vector3(-3, 6, 24), Vector3(6, 2.4, 41), Vector3(-1, 7, 24), 14.0, 50)
 	if vq_left() > 0:
 		await shot(Vector3(3.5, 7.5, 34), Vector3(0, 9, 24), Vector3(-3, 4.6, 33), Vector3(-5.2, 2.6, 24), 12.0, 46)
 	if skip_shot() or vq_left() > 2:

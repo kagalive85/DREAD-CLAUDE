@@ -284,6 +284,7 @@ func _process(d: float) -> void:
 	var sp := {dread = pow(G.dread01(), 1.4), hush = G.hush, hurt = maxf(hurt, .32 * smoothstep(.38, .05, hp) if p else 0.0), wetglass = maxf(wetg, lens * .3), under = p.under if p else 0.0, grain = G.settings.grain, flash = flash, unreal = unreal, heat = heat, caul = p.caul_v if p else 0.0, t = fmod(t, 900.0), bright = G.settings.bright, fade = fade, bars = barsv, lift = grade.lift, gain = grade.gain, sat = grade.sat, contrast = grade.contrast}
 	for k in sp:
 		pm.set_shader_parameter(k, sp[k])
+	hud.modulate.a = 0.0 if menu else 1.0
 	if hud.visible:
 		vm.set_shader_parameter("hp", hp)
 		vm.set_shader_parameter("dread", G.dread01())
