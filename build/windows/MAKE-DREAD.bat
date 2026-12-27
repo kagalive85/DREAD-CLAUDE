@@ -3,6 +3,7 @@ setlocal
 title DREAD
 cd /d "%~dp0"
 echo.
+if exist "DREAD\DREAD.pck" goto update
 echo   Joining 7 parts into DREAD-Windows.zip ...
 if not exist "DREAD-Windows.zip.001" goto missing
 if not exist "DREAD-Windows.zip.002" goto missing
@@ -26,6 +27,13 @@ echo   Unpacking ...
 tar -xf "DREAD-Windows.zip"
 if not exist "DREAD\DREAD.pck" (
   echo   Could not unpack by itself. Right-click DREAD-Windows.zip and choose Extract All.
+  goto fail
+)
+:update
+echo   Bringing it up to date ...
+tar -xf "DREAD-UPDATE.zip"
+if errorlevel 1 (
+  echo   Could not replace DREAD.exe. Close the game if it is running, then try again.
   goto fail
 )
 echo.

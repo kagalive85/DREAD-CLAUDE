@@ -24,6 +24,10 @@ This page is spoiler-free. `docs/STORY_SPOILERS.md` is not: leave it until you h
 3. After that, start it from `build\windows\DREAD\DREAD.exe`. Keep `DREAD.exe` and `DREAD.pck` in the same folder.
    The folder can be moved anywhere; the rest of the clone can be deleted.
 
+**Updating:** new versions only replace `DREAD.exe` (about 37 MB); `DREAD.pck` stays as it is, and so do your saves.
+Close the game, run `git pull` in the clone and double-click `MAKE-DREAD.bat` again. Or unpack
+`build\windows\DREAD-UPDATE.zip` yourself and put its `DREAD.exe` over the old one.
+
 Windows SmartScreen may say the app is from an unknown publisher, because it is not signed: *More info*, then *Run anyway*.
 
 **Wear headphones. Turn the lights off.**
@@ -62,5 +66,8 @@ Saves and settings live in `%APPDATA%\DREAD`.
 godot --headless --path game --export-release Windows ../build/out/DREAD.exe
 ```
 
-`tools/` holds the Blender, audio and texture scripts that made the creatures, weapons, voices, effects and music.
+`tools/pack_update.py` turns such an export into the single-file update: the changed files travel inside the exe and are
+laid over the released `DREAD.pck` at start-up (`game/scripts/boot.gd`).
+
+`tools/` also holds the Blender, audio and texture scripts that made the creatures, weapons, voices, effects and music.
 Credits and licences: [`docs/CREDITS.md`](docs/CREDITS.md). Design: [`docs/PLAN.md`](docs/PLAN.md).

@@ -18,6 +18,8 @@ func _ready() -> void:
 		_devkit(int(G.args.get("step", str(maxi(Data.PATH.find(G.args.level), 0)))))
 		G.run.cp = G.args.get("cp", "")
 		load_step()
+		if G.args.has("die"):
+			_dietest()
 		return
 	if G.args.has("bot"):
 		new_game(int(G.args.get("diff", "1")))
@@ -93,13 +95,22 @@ func _clear() -> void:
 	UI.objective("")
 	UI.hint_txt = ""
 	UI.show_hud(false)
+	# The old level still has steps queued this frame. Stop all of it, then free it whole and forget it in one go:
+	# a release build does not survive an enemy looking for a player who is no longer there.
+	world.process_mode = Node.PROCESS_MODE_DISABLED
+	_drop.call_deferred()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	world.process_mode = Node.PROCESS_MODE_PAUSABLE
+func _drop() -> void:
+	var old := world.get_children()
+	for c in old:
+		world.remove_child(c)
 	G.player = null
 	G.level = null
-	for c in world.get_children():
-		c.queue_free()
 	Fx.reset(world)
-	await get_tree().process_frame
-	await get_tree().process_frame
+	for c in old:
+		c.free()
 func load_step() -> void:
 	if busy:
 		return
@@ -135,6 +146,9 @@ func _make(path: String, id: String) -> void:
 	var p: CharacterBody3D = load("res://scripts/player.gd").new()
 	lv.add_child(p)
 	var s: Array = lv.starts.get(G.run.cp, lv.starts.get("", [Vector3.ZERO, 0.0]))
+	if G.args.has("at"):
+		var c: PackedFloat64Array = String(G.args.at).split_floats(",")
+		s = [Vector3(c[0], c[1], c[2]), 0.0]
 	p.place(s[0], s[1])
 	if G.bot or G.args.has("botai"):
 		var b: Node = load("res://scripts/bot.gd").new()
@@ -270,10 +284,83 @@ func _unhandled_input(e: InputEvent) -> void:
 		DirAccess.make_dir_recursive_absolute(OS.get_user_data_dir() + "/screenshots")
 		im.save_png(OS.get_user_data_dir() + "/screenshots/dread_%d.png" % Time.get_unix_time_from_system())
 		UI.note("PICTURE TAKEN", "")
+## props and meshes kept between levels are ours to let go of, however the game is closed
+func _exit_tree() -> void:
+	for n in Level.pcache.values():
+		if is_instance_valid(n):
+			n.free()
+	Level.pcache.clear()
+	Level.mmc.clear()
+	Enemy.meshes.clear()
+	Enemy.lib = null
+	Foes.Shriven.shooters.clear()
 func _notification(w: int) -> void:
 	if w == NOTIFICATION_APPLICATION_FOCUS_OUT and G.level and G.player and not G.bot and not UI.is_open() and not G.player.dead and not G.args.has("shot") and not G.cinematic:
 		UI.pause_menu()
 
+## die=seconds  times=n : is killed that long after each start, then clicks BREATHE like a person would   (development)
+func _dietest() -> void:
+	RenderingServer.render_loop_enabled = not G.args.has("nodraw")
+	for n in int(G.args.get("times", "3")):
+		while busy or not G.player:
+			await get_tree().process_frame
+		await get_tree().create_timer(float(G.args.die)).timeout
+		print("DIE %d  hp %s  enemies %d" % [n, G.run.hp, get_tree().get_nodes_in_group("enemy").size()])
+		G.player.god = false
+		G.player.die(G.player.global_position + Vector3.FORWARD)
+		while UI.menu_kind != "death":
+			await get_tree().process_frame
+		await get_tree().create_timer(1.0).timeout
+		var b: Button = UI.menu.find_children("*", "Button", true, false)[0]
+		var at := b.get_screen_transform() * (b.size * .5)
+		for on in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.pressed = on
+			e.position = at
+			e.global_position = at
+			Input.parse_input_event(e)
+			await get_tree().process_frame
+		await get_tree().process_frame
+		var how := "click"
+		if UI.menu_kind == "death":
+			how = "enter"
+			for on in [true, false]:
+				var k := InputEventKey.new()
+				k.keycode = KEY_ENTER
+				k.physical_keycode = KEY_ENTER
+				k.pressed = on
+				Input.parse_input_event(k)
+				await get_tree().process_frame
+			await get_tree().process_frame
+		print("BREATHE %d by %s: %s" % [n, how, "menu gone" if UI.menu_kind == "" else "STILL IN MENU"])
+	while busy or not G.player:
+		await get_tree().process_frame
+	if G.bot:
+		return
+	await get_tree().create_timer(3.0).timeout
+	UI.pause_menu()
+	await get_tree().create_timer(.5, true).timeout
+	_press("LAST CHECKPOINT")
+	print("CHECKPOINT")
+	while busy or not G.player:
+		await get_tree().process_frame
+	await get_tree().create_timer(3.0).timeout
+	UI.pause_menu()
+	await get_tree().create_timer(.5, true).timeout
+	_press("ABANDON THE DESCENT")
+	print("ABANDON")
+	while busy or UI.menu_kind != "main":
+		await get_tree().process_frame
+	await get_tree().create_timer(2.0).timeout
+	print("DIETEST OK")
+	get_tree().quit()
+func _press(t: String) -> void:
+	for b in UI.menu.find_children("*", "Button", true, false):
+		if b.text == t:
+			b.pressed.emit()
+			return
+	print("NO BUTTON " + t)
 ## path=x,y,z;x,y,z;...  prints walkability between points   (development)
 func _pathdbg() -> void:
 	for i in 12:

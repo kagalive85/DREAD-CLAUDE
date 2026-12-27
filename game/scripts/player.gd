@@ -131,6 +131,7 @@ func _physics_process(d: float) -> void:
 	if _climb(wish, pd):
 		cur_p = global_position
 		return
+	_unwedge(wish, rd)
 	if swim:
 		_swim(wish, iv, pd)
 		cur_p = global_position
@@ -237,7 +238,7 @@ func _climb(w: Vector3, d: float) -> bool:
 	var f := w.normalized()
 	if not test_move(global_transform, f * .16):
 		return false
-	for r in [.5, .8]:
+	for r in [.5, .8, 1.15, 1.5]:
 		var p := global_position + f * float(r)
 		var h: Dictionary = G.ray(p + Vector3.UP * 2.6, p + Vector3.UP * .44, 1)
 		if h.is_empty() or h.normal.y < .7:
@@ -251,6 +252,13 @@ func _climb(w: Vector3, d: float) -> bool:
 				continue
 		if not G.ray(global_position + Vector3.UP * .5, Vector3(global_position.x, h.position.y + .9, global_position.z), 1).is_empty():
 			continue
+		# over the ledge, not through a wall
+		if not G.ray(Vector3(global_position.x, h.position.y + .9, global_position.z), h.position + Vector3.UP * .9, 1).is_empty():
+			continue
+		# and onto a floor somebody could stand on, not the hollow between two walls
+		var n: Vector3 = G.level.navp(h.position)
+		if Vector2(n.x - h.position.x, n.z - h.position.z).length() > .6 or absf(n.y - h.position.y) > .7:
+			continue
 		cl_a = global_position
 		cl_b = h.position + Vector3.UP * .03
 		cl_t = 0
@@ -260,6 +268,25 @@ func _climb(w: Vector3, d: float) -> bool:
 		shake(.08)
 		return true
 	return false
+## rough stone can swallow an elbow: if he pushes and nothing gives in any direction, set him back on the floor
+var wdg_t := 0.0; var wdg_p := Vector3.ZERO
+func _unwedge(w: Vector3, d: float) -> void:
+	if w.length_squared() < .1 or global_position.distance_squared_to(wdg_p) > .0025:
+		wdg_t = 0
+		wdg_p = global_position
+		return
+	wdg_t += d
+	if wdg_t < 1.2:
+		return
+	wdg_t = 0
+	var n: Vector3 = G.level.navp(global_position)
+	var off := Vector2(n.x - global_position.x, n.z - global_position.z).length()
+	var held := true
+	for i in 8:
+		held = held and test_move(global_transform, Vector3.FORWARD.rotated(Vector3.UP, i * TAU / 8) * .14)
+	if (held or (off > .5 and absf(n.y - global_position.y) < .5)) and n.distance_to(global_position) < 4.0:
+		global_position = n + Vector3.UP * .06
+		velocity = Vector3.ZERO
 func _blocked_above() -> bool:
 	return not G.ray(global_position + Vector3.UP * .9, global_position + Vector3.UP * 1.85, 1).is_empty()
 func footstep() -> void:
@@ -519,7 +546,7 @@ func die(from: Vector3) -> void:
 	UI.do_fade(1, 1.6)
 	await get_tree().create_timer(1.8).timeout
 	if is_inside_tree():
-		(G.main.retry if G.bot else UI.death).call()
+		(G.main.retry if G.bot and not G.args.has("die") else UI.death).call()
 func heal() -> void:
 	if G.run.tincture <= 0 or G.run.hp >= G.max_hp() - 1 or heal_t > 0:
 		S.ui("ui_deny")

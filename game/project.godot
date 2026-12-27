@@ -16,6 +16,8 @@ run/max_fps=0
 buses/default_bus_layout=""
 
 [autoload]
+
+Boot="*res://scripts/boot.gd"
 G="*res://scripts/g.gd"
 M="*res://scripts/mats.gd"
 S="*res://scripts/snd.gd"
