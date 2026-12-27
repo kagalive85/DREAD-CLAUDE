@@ -80,7 +80,7 @@ func build() -> void:
 func _water(late: bool) -> void:
 	if s >= 7:
 		water(-9.2, -9.2, 9.2, 9.2, .035 if s < 9 else .07, "dread", {safe = true})
-	if lost:
+	if late:
 		fogbox(Vector3(0, .5, 0), Vector3(19, 1.4, 19), .7, Color(.35, .4, .5))
 func _library(late: bool) -> void:
 	room({x = -14.5, z = 0, w = 10, d = 9, h = 5.2, wall = "plaster2", floor = "boards", cm = "stone2", skip = "e", bays = [2, 2], chunk = "lib"})
@@ -160,10 +160,10 @@ func _forge(late: bool) -> void:
 			r.rotation = Vector3(0, 0, .5)
 			_part(r, w, "", Vector3.ZERO, .9, ["hell"] if not G.forged(w) else [])
 	K.solid = false
-	K.box(Vector3(14.4, 1.75, -4.62), Vector3(5.4, .06, .08), "oak", .01)
-	K.box(Vector3(14.4, 2.35, -4.62), Vector3(5.4, .06, .08), "oak", .01)
+	K.box(Vector3(14.4, 1.75, -4.62), Vector3(5.4, .06, .08), "iron", .01)
+	K.box(Vector3(14.4, 2.35, -4.62), Vector3(5.4, .06, .08), "iron", .01)
 	K.solid = true
-	light(Vector3(14.4, 3.3, -3.4), Color(1, .75, .5), 1.6, 5)
+	light(Vector3(14.4, 2.7, -3.2), Color(1, .75, .5), 3.6, 6)
 	light(Vector3(15.3, 2.3, -.1), Color(1, .74, .48), 2.4, 5)
 	light(Vector3(15.0, 2.4, 2.6), Color(1, .65, .35), 1.8, 6, {flick = .05})
 	use(Vector3(15.4, 1.1, 3.4), "The workbench", func(): UI.kit("CRAFT"), {once = false, r = 2.8})
@@ -173,14 +173,14 @@ func _forge(late: bool) -> void:
 		for q in [[Vector3(11.4, 0, -3.8), "iron", 14], [Vector3(11.9, 0, -4.0), "bone", 12], [Vector3(12.6, .42, 4.3), "ichor", 12]]:
 			pick(q[1], q[0], q[2])
 	# anything he walked past, somebody else did not
-	var lost := 0
+	var nlost := 0
 	for q in [[3, "carbine", 68], [5, "harpoon", 6], [7, "revolver", 18], [9, "vigil", 100], [11, "choir", 90]]:
 		if s >= q[0] and not q[1] in G.run.weapons:
 			var wn: String = q[1]
 			var wa: int = q[2]
-			pick("gun:" + wn, Vector3(12.6 + lost * .9, 1.0, -3.7), 1, {cb = func(): G.give_ammo(wn, wa); S.say("md11")})
-			lost += 1
-	if lost:
+			pick("gun:" + wn, Vector3(12.6 + nlost * .9, 1.0, -3.7), 1, {cb = func(): G.give_ammo(wn, wa); S.say("md11")})
+			nlost += 1
+	if nlost > 0:
 		K.box(Vector3(13.6, .42, -3.7), Vector3(4.6, .84, .6), "oak", .03)
 		text("YOU DROPPED THESE", Vector3(13.6, 1.45, -4.55), 0, .2)
 	var stock := Vector3(12.0, .03, 2.8)
