@@ -1,0 +1,92 @@
+DREAD
+
+
+STORY, DESIGN, CODE, SHADERS,
+CREATURES, LEVELS, SOUND AND SCORE
+Claude
+
+
+FOR
+the one who went down
+
+
+BUILT WITH
+Godot Engine
+Blender
+
+
+ANATOMY
+Blender Studio Human Base Meshes
+
+MOTION
+Mesh2Motion
+
+STONE, WOOD, IRON AND FURNITURE
+Poly Haven
+
+VOICES
+Kokoro
+
+STRINGS, ORGAN, BRASS AND BELLS
+VSCO 2 Community Edition
+Versilian Studios
+
+GUITARS, DRUMS AND TUBA
+Karoryfer Samples
+
+LETTERS
+IM Fell by Igino Marini
+Cinzel   Barlow Condensed   Special Elite
+UnifrakturCook   Reenie Beanie   Nothing You Could Do
+
+
+RECORDED SOUND, FROM FREESOUND
+11linda   14FPanskaKremenakova_Marie   16coreyn   1histori
+29chaza   Adam_N   Aegersum   Alexbuk   amorralteixe
+Anthousai   arseniiv   Artmasterrich   AslakHostaker
+aslamshoev   AugustSandberg   batchku   bbrocer   Benboncan
+benjaminharveydesign   cabled_mess   callumgrgbrrgbrvb
+candlegravity   carmsie   cazadordoblekatana   Charliefarley
+ChrisReierson   ciaranm758   corkob   Corsica_S   crcavol
+daalvinz   darlingfordays   DaughterOfHades   DavidFrbr
+dayvonjersen   deathnsorrow   Department64   derjuli
+devilqube   digifishmusic   dobroide   donorcape   dr19
+dylanbigdaddy   echobones   Eelke   Electroviolence
+elliottmoo   epicdude959   FairhavenCollection   freemaster2
+FunWithSound   galora   geoneo0   gibarroule   giddster
+GiocoSound   gprosser   guamorims   hnhnh   ihitokage
+iokera   IPaddeh   Isaac200000   j1987   jamesabels
+Jamsponge   JanKoehl   jawbutch   jebb   jemburyturner
+jmr_online   Jon285   jovanovich   jsbarrett   julianobre
+junkfood2121   juryduty   Kane53126   kathol   KieranKeegan
+kim.headlee   kingsrow   klankbeeld   krnash   kultkat
+kwahmah_02   kyles   LampEight   ldezem   Leafs67
+lebcraftlp   LeMudCrab   Lewicha   Link-Boy
+LittleRainySeasons   LittleRobotSoundFactory   Lunardrive
+lwdickens   MadamVicious   majoranman   martinimeniscus
+MattLeschuck   meggiepie   mephisto_egmont   michorvath
+mickyman5000   mlestn1   mlppeace   monte32   morganpurkis
+nanity05   newagesoup   niamhd00145229   nickyg11p
+niittymaa   nilbul   nioczkus   NoiseCollector   nukemjustin
+otherthings   otreck   PaulMorek   penetrermind   pengo_au
+peridactyloptrix   pgi   plamdi1   pnthr
+Polishake3426player   pschneib   Quaker540   qubodup
+queen_westeros   reishugo   ritacataludo   rodincoil
+RutgerMuller   s-light   samuelburt   SamuelGremaud   Samulis
+scorpion67890   Sejebel   sforsman   sinatra314
+Splushionsindasky   spookymodem   squareal   Starvolt
+Stereo Surgeon   stratcat322   SukritSen   suonidigenova
+SuperPhat   Sycoraxi   syrvive   t000lish   tc630
+tec studios   tedthetrumpet   theartisticfellow   ThemaggotR
+TicAshfield   Timmeh515   tlcolbe   Tomoyo Ichijouji
+TreyHolton   vabadus   vacuumfan7072   vibe_crc   Vortichez
+warwolfgaming   waxsocks   wolfey1923   WolffVisuals
+wubitog   XPLOman   xSylviaMoonx   yitibit   Zabuhailo
+Zixem
+
+
+Licences are listed in CREDITS.md
+
+
+IN MEMORY OF EVERYONE
+WHO WENT BACK DOWN FOR SOMEONE
