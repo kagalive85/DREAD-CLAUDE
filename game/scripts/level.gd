@@ -713,6 +713,44 @@ func tomb(p: Vector3, ry := 0.0, m := "ashlar") -> void:
 	K.solid = true
 	K.pop()
 	covers.append(p)
+## remembered without a candle: for places that have none
+func ckpt(sid: String, p: Vector3, yaw: float) -> void:
+	starts[sid] = [p, yaw]
+	if G.run.cp == sid:
+		return
+	mark("sh_" + sid)
+	G.run.cp = sid
+	G.run.notoday = true
+	G.run.hp = maxf(G.run.hp, G.max_hp() * .5)
+	G.save_run()
+	UI.note("REMEMBERED", "")
+func rain(p: Vector3, s: Vector3, n := 900, c := Color(.6, .7, .8, .22)) -> void:
+	var g := GPUParticles3D.new()
+	g.amount = n
+	g.lifetime = s.y / 13.0
+	g.preprocess = 1.0
+	var m := ParticleProcessMaterial.new()
+	m.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+	m.emission_box_extents = Vector3(s.x * .5, .5, s.z * .5)
+	m.direction = Vector3(.06, -1, .03)
+	m.spread = 1.0
+	m.initial_velocity_min = 12.0
+	m.initial_velocity_max = 14.0
+	m.gravity = Vector3.ZERO
+	g.process_material = m
+	var q := QuadMesh.new()
+	q.size = Vector2(.008, .42)
+	var mt := StandardMaterial3D.new()
+	mt.shading_mode = BaseMaterial3D.SHADING_MODE_PER_VERTEX
+	mt.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mt.albedo_color = c
+	mt.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y
+	mt.cull_mode = BaseMaterial3D.CULL_DISABLED
+	q.material = mt
+	g.draw_pass_1 = q
+	g.position = p + Vector3.UP * s.y * .5
+	g.visibility_aabb = AABB(Vector3(-s.x * .5, -s.y, -s.z * .5), s)
+	add_child(g)
 ## one of the three things hell gives him
 func power(k: String) -> void:
 	if k in G.run.powers:

@@ -12,7 +12,7 @@ func build() -> void:
 	_soldiers()
 	_wheelroom()
 	_abbot()
-	route = [Vector3(0, 0, 0), Vector3(0, 0, -9), Vector3(0, 0, -18), Vector3(0, 0, -30), [Vector3(0, 1.0, -39.4), "use"], Vector3(9, 0, -30), Vector3(17, 0, -30), func(): return has("f_stacks") or not fights.has("stacks"), Vector3(26, 0, -30), Vector3(36, 0, -30), Vector3(47, 0, -24), func(): return has("f_sold"), [Vector3(52.6, 1.15, -11.5), "use"], Vector3(36, 0, -30), Vector3(17, 0, -30), Vector3(0, 0, -30), Vector3(-12, 0, -30), Vector3(-20, -1.6, -30), Vector3(-30, -4, -30), [Vector3(-33.6, -2.75, -37.6), "use"], func(): return has("f_wheel"), [Vector3(-33.6, -2.75, -37.6), "use"], Vector3(-20, -1.6, -30), Vector3(0, 0, -34), Vector3(0, 0, -42), Vector3(0, -3.0, -52), Vector3(0, -6, -66), func(): return has("abbot_dead"), Vector3(0, -6, -92.5)]
+	route = [Vector3(0, 0, 0), Vector3(0, 0, -9), Vector3(0, 0, -18), Vector3(0, 0, -30), [Vector3(0, 1.0, -39.4), "use"], Vector3(9, 0, -30), Vector3(17, 0, -30), func(): return has("f_stacks") or not fights.has("stacks"), Vector3(26, 0, -30), Vector3(36, 0, -30), Vector3(47, 0, -24), func(): return has("f_sold"), [Vector3(52.6, 1.15, -11.5), "use"], Vector3(36, 0, -30), Vector3(17, 0, -30), Vector3(0, 0, -30), Vector3(-12, 0, -30), Vector3(-20, -1.6, -30), Vector3(-30, -4, -30), [Vector3(-33.6, -2.75, -37.6), "use"], func(): return has("f_wheel"), [Vector3(-33.6, -2.75, -37.6), "use"], Vector3(-20, -1.6, -30), Vector3(0, 0, -34), Vector3(0, 0, -42), Vector3(0, -3.0, -52), Vector3(0, -6, -66), func(): return has("abbot_dead"), Vector3(0, -6, -95.4)]
 
 # ------------------------------------------------------------------ foot of the stair, and the bone street
 func _stairfoot() -> void:
